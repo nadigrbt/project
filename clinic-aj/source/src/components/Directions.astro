@@ -5,10 +5,12 @@
 // процедур, где другие направления»). Тот же компонент и логика, что на главной и в шапке.
 import { directions } from '../data/directions';
 import SiteSearch from './SiteSearch.astro';
+import PageDoctors from './PageDoctors.astro';
 interface Props { current?: string; search?: boolean }
 const { current, search = true } = Astro.props;
 const list = directions.filter((d) => d.href !== current);
 ---
+<PageDoctors />
 <section class="container dr" aria-labelledby="dr-title">
   <div class="dr__head">
     <div>
