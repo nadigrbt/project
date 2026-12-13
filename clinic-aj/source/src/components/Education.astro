@@ -2,32 +2,25 @@
 import { getLang } from '../i18n';
 import { img } from '../data/images';
 const en = getLang(Astro.url) === 'en';
-// 13.12: русский блок приведён к основному тексту страницы (шкала --fs-*, по левому краю,
-// без принудительных переносов строк, ссылка — arrow-link как в «О клинике»).
-// Английский пока в прежнем виде (.edu--legacy): перенести, когда владелец утвердит русский.
+// 13.12: блок набран как основной текст страницы (шкала --fs-*, по левому краю,
+// без принудительных переносов строк, ссылка — arrow-link как в «О клинике»). RU и EN одинаково.
+const t = en
+  ? {
+      text: 'Dreaming of becoming a cosmetologist and making the world more beautiful? A&amp;J aesthetic cosmetology clinic has opened its own Training Centre! Training takes place on the clinic’s medical devices, with models and under doctors’ supervision.',
+      link: 'Training centre in Murmansk (in Russian)',
+    }
+  : {
+      text: 'Мечтаете стать косметологом и делать мир прекраснее? На базе клиники эстетической косметологии A&amp;J открыт Учебный центр! Обучение проходит на медицинских аппаратах клиники, с моделями и под контролем врачей.',
+      link: 'Учебный центр в Мурманске',
+    };
 ---
-<section class:list={['edu', { 'edu--legacy': en }]}>
+<section class="edu">
   <div class="container">
-    {en ? (
-    <p>
-      Dreaming of becoming a cosmetologist and making the world more beautiful?<br />
-      A&amp;J aesthetic cosmetology clinic has opened its own Training Centre!<br />
-      Training takes place on the clinic’s medical devices, with models and under doctors’ supervision.<br />
-      <a href="/education" hreflang="ru">Training centre in Murmansk (in Russian)</a>
-    </p>
-    ) : (
-    <>
-      <p class="edu__text">
-        Мечтаете стать косметологом и делать мир прекраснее?
-        На базе клиники эстетической косметологии A&amp;J открыт Учебный центр!
-        Обучение проходит на медицинских аппаратах клиники, с моделями и под контролем врачей.
-      </p>
-      <a class="arrow-link edu__link" href="/education">
-        <span class="arrow-link__text">Учебный центр в Мурманске</span>
-        <img class="arrow-link__arrow" src={img('arrow')} alt="" width="50" height="6" />
-      </a>
-    </>
-    )}
+    <p class="edu__text" set:html={t.text} />
+    <a class:list={['arrow-link edu__link', { 'edu__link--long': en }]} href="/education" hreflang={en ? 'ru' : undefined}>
+      <span class="arrow-link__text">{t.link}</span>
+      <img class="arrow-link__arrow" src={img('arrow')} alt="" width="50" height="6" />
+    </a>
   </div>
 </section>
 
@@ -48,23 +41,8 @@ const en = getLang(Astro.url) === 'en';
     .edu { padding-top: 60px; }
     .edu__link { margin-top: 20px; }
   }
-
-  /* Прежний вид — только для английской версии, пока её не согласовали */
-  .edu--legacy {
-    padding: 76px 0 78px;
-    text-align: center;
-  }
-  .edu--legacy p {
-    max-width: 960px;
-    margin: 0 auto;
-    font-size: 18px;
-    line-height: 1.55;
-    font-weight: var(--w-light);
-  }
-  .edu--legacy a { color: var(--accent); }
-
-  @media (max-width: 959px) {
-    .edu--legacy { padding: 56px 0; }
-    .edu--legacy p { font-size: 17px; }
+  /* Английская подпись длиннее: на узком телефоне без стрелки, как «Book a procedure yourself» в «О клинике» */
+  @media (max-width: 479px) {
+    .edu__link--long .arrow-link__arrow { display: none; }
   }
 </style>
