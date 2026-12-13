@@ -19,6 +19,19 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 $config = require __DIR__ . '/config.php';
 
+// Токен бота и номер чата храним в отдельном файле, которого нет в репозитории
+// и который не перезаписывается при выкладке сайта (см. ../../FORMS-TELEGRAM.md).
+// Ищем сначала уровнем выше public_html (туда не попасть из браузера), потом рядом.
+foreach ([dirname(__DIR__, 2) . '/aj-secrets.php', __DIR__ . '/config.local.php'] as $secretFile) {
+    if (is_file($secretFile)) {
+        $secret = require $secretFile;
+        if (is_array($secret)) {
+            $config = array_merge($config, array_filter($secret, fn($v) => $v !== '' && $v !== null));
+        }
+        break;
+    }
+}
+
 // Ловушка для ботов: поле website люди не видят и не заполняют
 if (!empty($_POST['website'])) {
     reply(200, ['ok' => true]);
@@ -68,7 +81,7 @@ if (!empty($config['telegram_token']) && !empty($config['telegram_chat_id'])) {
     $ctx = stream_context_create(['http' => [
         'method'  => 'POST',
         'header'  => "Content-Type: application/x-www-form-urlencoded\r\n",
-        'content' => http_build_query(['chat_id' => $config['telegram_chat_id'], 'text' => $text]),
+        'content' => http_build_query(['chat_id' => $config['telegram_chat_id'], 'text' => $text, 'disable_web_page_preview' => 'true']),
         'timeout' => 10,
     ]]);
     $res = @file_get_contents($url, false, $ctx);

@@ -1,4 +1,4 @@
 # Настройки формы нельзя открыть из браузера
-<Files "config.php">
+<FilesMatch "^(config|config\.local)\.php$">
   Require all denied
-</Files>
+</FilesMatch>
