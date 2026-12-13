@@ -1,8 +1,12 @@
 ---
 import { getLang } from '../i18n';
+import { img } from '../data/images';
 const en = getLang(Astro.url) === 'en';
+// 13.12: русский блок приведён к основному тексту страницы (шкала --fs-*, по левому краю,
+// без принудительных переносов строк, ссылка — arrow-link как в «О клинике»).
+// Английский пока в прежнем виде (.edu--legacy): перенести, когда владелец утвердит русский.
 ---
-<section class="edu">
+<section class:list={['edu', { 'edu--legacy': en }]}>
   <div class="container">
     {en ? (
     <p>
@@ -12,33 +16,55 @@ const en = getLang(Astro.url) === 'en';
       <a href="/education" hreflang="ru">Training centre in Murmansk (in Russian)</a>
     </p>
     ) : (
-    <p>
-      Мечтаете стать косметологом и делать мир прекраснее?<br />
-      На базе клиники эстетической косметологии A&amp;J открыт Учебный центр!<br />
-      Обучение проходит на медицинских аппаратах клиники, с моделями и под контролем врачей.<br />
-      <a href="/education">Учебный центр в Мурманске</a>
-    </p>
+    <>
+      <p class="edu__text">
+        Мечтаете стать косметологом и делать мир прекраснее?
+        На базе клиники эстетической косметологии A&amp;J открыт Учебный центр!
+        Обучение проходит на медицинских аппаратах клиники, с моделями и под контролем врачей.
+      </p>
+      <a class="arrow-link edu__link" href="/education">
+        <span class="arrow-link__text">Учебный центр в Мурманске</span>
+        <img class="arrow-link__arrow" src={img('arrow')} alt="" width="50" height="6" />
+      </a>
+    </>
     )}
   </div>
 </section>
 
 <style>
   .edu {
-    padding: 76px 0 78px;
+    padding: 80px 0 0;
     background: var(--white);
+  }
+  .edu__text {
+    max-width: 760px;
+    font-size: var(--fs-body);
+    line-height: var(--lh);
+    font-weight: var(--w-light);
+  }
+  .edu__link { margin-top: 24px; }
+
+  @media (max-width: 959px) {
+    .edu { padding-top: 60px; }
+    .edu__link { margin-top: 20px; }
+  }
+
+  /* Прежний вид — только для английской версии, пока её не согласовали */
+  .edu--legacy {
+    padding: 76px 0 78px;
     text-align: center;
   }
-  .edu p {
+  .edu--legacy p {
     max-width: 960px;
     margin: 0 auto;
     font-size: 18px;
     line-height: 1.55;
     font-weight: var(--w-light);
   }
-  .edu a { color: var(--accent); }
+  .edu--legacy a { color: var(--accent); }
 
   @media (max-width: 959px) {
-    .edu { padding: 56px 0; }
-    .edu p { font-size: 17px; }
+    .edu--legacy { padding: 56px 0; }
+    .edu--legacy p { font-size: 17px; }
   }
 </style>
