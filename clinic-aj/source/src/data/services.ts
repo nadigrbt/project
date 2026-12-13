@@ -37,19 +37,20 @@ export const services: ServiceGroup[] = [
 <p>Современные аппараты для омоложения, подтяжки и ухода за кожей лица и тела. Врач-косметолог подберёт аппарат и программу под вашу задачу.</p>
 <p>В категорию услуг входит:</p>
 <ul>
-  <li>LED терапия на аппаратах Heleo4 и Revixan</li>
-  <li>Ультразвуковой SMAS лифтинг. Подтяжка кожи с помощью высокочастотных ультразвуковых волн</li>
-  <li>Фотоомоложение IPL. Устранение возрастных изменений</li>
-  <li>Игольчатый RF-лифтинг. Нехирургическая подтяжка лица, шеи, декольте</li>
-  <li>Микротоковая терапия. Омоложение и профилактика старения кожи лица, шеи, декольте</li>
-  <li>Аппаратное лечение акне, сосудистой патологии</li>
-  <li>LPG массаж лица и тела</li>
-  <li>Плазменное омоложение NeoGen</li>
-  <li>Лазерное омоложение MeDioStar Monolith</li>
+  <li><a href="/volnewmer">RF-лифтинг Volnewmer</a></li>
+  <li><a href="/heleo4">LED терапия на аппаратах Heleo4 и Revixan</a></li>
+  <li><a href="/smas">Ультразвуковой SMAS лифтинг. Подтяжка кожи с помощью высокочастотных ультразвуковых волн</a></li>
+  <li><a href="/lumecca">Фотоомоложение IPL. Устранение возрастных изменений</a></li>
+  <li><a href="/rf">Игольчатый RF-лифтинг. Нехирургическая подтяжка лица, шеи, декольте</a></li>
+  <li><a href="/micro">Микротоковая терапия. Омоложение и профилактика старения кожи лица, шеи, декольте</a></li>
+  <li><a href="/cosmetology#acne">Аппаратное лечение акне, сосудистой патологии</a></li>
+  <li><a href="/rubcy-posle-akne">Лечение рубцов после акне</a></li>
+  <li><a href="/lpg">LPG массаж лица и тела</a></li>
+  <li><a href="/neogen">Плазменное омоложение NeoGen</a></li>
+  <li><a href="/mediostar">Лазерное омоложение MeDioStar Monolith</a></li>
+  <li><a href="/lifting">Подтяжка лица без хирургии</a></li>
 </ul>
-<p><a class="accent" href="/cosmetology">Подробнее →</a><br>
-<a href="/lifting">Подтяжка лица без хирургии →</a><br>
-<a href="/rubcy-posle-akne">Лечение рубцов после акне →</a></p>`,
+<p><a href="/cosmetology">Подробнее →</a></p>`,
   },
   {
     title: 'Инъекционная косметология',
@@ -76,14 +77,14 @@ export const services: ServiceGroup[] = [
 <p>Чистки, пилинги и массажи, чтобы ухаживать за кожей лица и тела регулярно. Специалист подберёт процедуры под вашу задачу.</p>
 <p>В категорию услуг входит:</p>
 <ul>
-  <li>Массажи. Классический и медицинский</li>
-  <li>LPG- массажи лица и тела</li>
-  <li>Пилинги</li>
-  <li>Чистки лица</li>
-  <li>Микротоковая терапия</li>
+  <li><a href="/massage">Массажи. Классический и медицинский</a></li>
+  <li><a href="/lpg">LPG-массажи лица и тела</a></li>
+  <li><a href="/estetica#peel">Пилинги</a></li>
+  <li><a href="/intim-piling">Интимный пилинг</a></li>
+  <li><a href="/clean">Чистки лица</a></li>
+  <li><a href="/micro">Микротоковая терапия</a></li>
 </ul>
-<p><a href="/estetica">Подробнее →</a><br>
-<a href="/massage">Подробнее про массаж лица и тела →</a></p>`,
+<p><a href="/estetica">Подробнее →</a></p>`,
   },
   {
     title: 'Перманентный макияж',
@@ -108,9 +109,12 @@ export const services: ServiceGroup[] = [
     body: `
 <p>Лазерная эпиляция в трёх филиалах клиники, в каждом свой лазер. Специалист подберёт аппарат и параметры с учётом фототипа кожи и структуры волос.</p>
 <p>В категорию услуг входит:</p>
-<ul><li>Лазерная эпиляция на Александритовом лазере и на Диодном лазере</li></ul>
-<p><a href="/lazer">Подробнее про эпиляцию в A&amp;J →</a><br>
-<a href="/lazer_aleksandrit">Подробнее про Александритовый лазер в A&amp;J →</a></p>`,
+<ul>
+  <li><a href="/lazer_aleksandrit">Александритовый лазер IXTRON-SPRINT</a></li>
+  <li><a href="/mediostar">Диодный и александритовый лазер MeDioStar Monolith</a></li>
+  <li><a href="/lazer#magic">Диодный лазер Magic One 4000W</a></li>
+</ul>
+<p><a href="/lazer">Подробнее →</a></p>`,
   },
   {
     title: 'Подология',
@@ -177,21 +181,22 @@ That is why, for patients who want a systematic approach, we recommend a <u>base
     title: 'Device-based cosmetology',
     body: `
 <p>Modern devices for rejuvenation, lifting and skin care for the face and body. A cosmetologist will choose the device and programme for your goal.</p>
-<p>This category includes:</p>
+<p>This category includes (pages in Russian):</p>
 <ul>
-  <li>LED therapy on Heleo4 and Revixan devices</li>
-  <li>Ultrasound SMAS lifting: skin tightening with high-frequency ultrasound waves</li>
-  <li>IPL photorejuvenation: addressing age-related changes</li>
-  <li>Microneedle RF lifting: non-surgical lifting of the face, neck and décolleté</li>
-  <li>Microcurrent therapy: rejuvenation and prevention of skin ageing on the face, neck and décolleté</li>
-  <li>Device-based treatment of acne and vascular conditions</li>
-  <li>LPG massage for the face and body</li>
-  <li>NeoGen plasma rejuvenation</li>
-  <li>MeDioStar Monolith laser rejuvenation</li>
+  <li><a href="/volnewmer" hreflang="ru">Volnewmer RF lifting</a></li>
+  <li><a href="/heleo4" hreflang="ru">LED therapy on Heleo4 and Revixan devices</a></li>
+  <li><a href="/smas" hreflang="ru">Ultrasound SMAS lifting: skin tightening with high-frequency ultrasound waves</a></li>
+  <li><a href="/lumecca" hreflang="ru">IPL photorejuvenation: addressing age-related changes</a></li>
+  <li><a href="/rf" hreflang="ru">Microneedle RF lifting: non-surgical lifting of the face, neck and décolleté</a></li>
+  <li><a href="/micro" hreflang="ru">Microcurrent therapy: rejuvenation and prevention of skin ageing on the face, neck and décolleté</a></li>
+  <li><a href="/cosmetology#acne" hreflang="ru">Device-based treatment of acne and vascular conditions</a></li>
+  <li><a href="/rubcy-posle-akne" hreflang="ru">Acne scar treatment</a></li>
+  <li><a href="/lpg" hreflang="ru">LPG massage for the face and body</a></li>
+  <li><a href="/neogen" hreflang="ru">NeoGen plasma rejuvenation</a></li>
+  <li><a href="/mediostar" hreflang="ru">MeDioStar Monolith laser rejuvenation</a></li>
+  <li><a href="/lifting" hreflang="ru">Non-surgical facelift</a></li>
 </ul>
-<p><a class="accent" href="/cosmetology" hreflang="ru">Learn more (in Russian) →</a><br>
-<a href="/lifting" hreflang="ru">Non-surgical facelift (in Russian) →</a><br>
-<a href="/rubcy-posle-akne" hreflang="ru">Acne scar treatment (in Russian) →</a></p>`,
+<p><a href="/cosmetology" hreflang="ru">Learn more (in Russian) →</a></p>`,
   },
   {
     title: 'Injectable cosmetology',
@@ -216,16 +221,16 @@ That is why, for patients who want a systematic approach, we recommend a <u>base
     title: 'Aesthetic cosmetology',
     body: `
 <p>Facial cleansing, peels and massages for regular care of the skin of the face and body. A specialist will choose procedures for your goal.</p>
-<p>This category includes:</p>
+<p>This category includes (pages in Russian):</p>
 <ul>
-  <li>Massages: classic and medical</li>
-  <li>LPG massage for the face and body</li>
-  <li>Peels</li>
-  <li>Facial cleansing</li>
-  <li>Microcurrent therapy</li>
+  <li><a href="/massage" hreflang="ru">Massages: classic and medical</a></li>
+  <li><a href="/lpg" hreflang="ru">LPG massage for the face and body</a></li>
+  <li><a href="/estetica#peel" hreflang="ru">Peels</a></li>
+  <li><a href="/intim-piling" hreflang="ru">Intimate peel</a></li>
+  <li><a href="/clean" hreflang="ru">Facial cleansing</a></li>
+  <li><a href="/micro" hreflang="ru">Microcurrent therapy</a></li>
 </ul>
-<p><a href="/estetica" hreflang="ru">Learn more (in Russian) →</a><br>
-<a href="/massage" hreflang="ru">More about face and body massage (in Russian) →</a></p>`,
+<p><a href="/estetica" hreflang="ru">Learn more (in Russian) →</a></p>`,
   },
   {
     title: 'Permanent make-up',
@@ -249,10 +254,13 @@ That is why, for patients who want a systematic approach, we recommend a <u>base
     title: 'Laser hair removal',
     body: `
 <p>Laser hair removal at all three branches of the clinic, each with its own laser. A specialist will choose the device and settings based on your skin phototype and hair structure.</p>
-<p>This category includes:</p>
-<ul><li>Laser hair removal with an alexandrite laser and a diode laser</li></ul>
-<p><a href="/lazer" hreflang="ru">More about hair removal at A&amp;J (in Russian) →</a><br>
-<a href="/lazer_aleksandrit" hreflang="ru">More about the alexandrite laser at A&amp;J (in Russian) →</a></p>`,
+<p>This category includes (pages in Russian):</p>
+<ul>
+  <li><a href="/lazer_aleksandrit" hreflang="ru">IXTRON-SPRINT alexandrite laser</a></li>
+  <li><a href="/mediostar" hreflang="ru">MeDioStar Monolith diode and alexandrite laser</a></li>
+  <li><a href="/lazer#magic" hreflang="ru">Magic One 4000W diode laser</a></li>
+</ul>
+<p><a href="/lazer" hreflang="ru">Learn more (in Russian) →</a></p>`,
   },
   {
     title: 'Podology',

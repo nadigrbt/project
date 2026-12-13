@@ -11,6 +11,7 @@ const t = getLang(Astro.url) === 'en'
       bandTitle: 'Lab tests right at the clinic',
       bandSub: 'Body check-up before a course of procedures · Helix laboratory · 28 Karla Libknekhta St · Tuesday, Thursday, Saturday from 9:00 to 11:00',
       bandBtn: 'Book a check-up',
+      warn: 'Contraindications apply. Specialist consultation required.',
     }
   : {
       eyebrow: 'Впервые в Мурманске',
@@ -19,6 +20,7 @@ const t = getLang(Astro.url) === 'en'
       bandTitle: 'Анализы прямо в клинике',
       bandSub: 'Чек-ап организма перед курсом процедур · лаборатория «Хеликс» · Карла Либкнехта, 28 · вторник, четверг, суббота с 09:00 до 11:00',
       bandBtn: 'Записаться на чек-ап',
+      warn: 'Имеются противопоказания. Необходима консультация специалиста.',
     };
 ---
 <section class="promo">
@@ -29,6 +31,8 @@ const t = getLang(Astro.url) === 'en'
           <h2 class="promo__title">Volnewmer</h2>
           <p class="promo__lead">{t.lead}</p>
           <a class="promo__btn" href="/volnewmer">{t.more}</a>
+          <!-- 38-ФЗ, ст. 24 (19.11): та же строка, что в полосе записи на страницах услуг -->
+          <p class="promo__warn">{t.warn}</p>
         </div>
         <div class="promo__visual">
           <img class="promo__woman" src={img('promoWoman')} alt="" aria-hidden="true" width="700" height="700" loading="lazy" />
@@ -101,6 +105,7 @@ const t = getLang(Astro.url) === 'en'
     transition: background-color 0.2s;
   }
   .promo__btn:hover { background: var(--wine); }
+  .promo__warn { margin-top: 18px; max-width: 440px; font-size: var(--fs-small); letter-spacing: 0.5px; text-transform: uppercase; color: var(--muted); }
 
   .promo__visual {
     position: relative;
