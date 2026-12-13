@@ -145,3 +145,145 @@ export const services: ServiceGroup[] = [
 <p><a href="/emsella">Подробнее →</a></p>`,
   },
 ];
+
+// Английская версия блока для /en/ (13.12). Подробные страницы пока только на русском,
+// поэтому ссылки ведут на русские страницы с пометкой «in Russian».
+// Когда появится английская страница — поменять ссылку на /en/<адрес>.
+export const servicesEn: ServiceGroup[] = [
+  {
+    title: 'Blood tests',
+    body: `
+<p>You can now have your tests taken right at the clinic at <u>28 Karla Libknekhta St.</u><br>
+Samples are collected here and sent to the Helix laboratory.</p>
+<p>Schedule:<br>- Tuesday<br>- Thursday<br>- Saturday<br>from 9:00 to 11:00</p>
+<p>Hair loss, breakouts, dull skin, deficiencies, puffiness, fatigue and other complaints call for a deeper look. If the cause lies inside the body, procedures alone will not solve it.<br>
+That is why, for patients who want a systematic approach, we recommend a <u>baseline body check-up.</u></p>
+<p>What it includes and why:</p>
+<ul>
+  <li>Complete blood count with differential: general health, inflammation, signs of anaemia</li>
+  <li>Urinalysis: helps assess kidney and urinary tract function</li>
+  <li>Coprogram (stool analysis): shows how digestion works and how well nutrients are absorbed</li>
+  <li>TSH, free T3, free T4, anti-TPO and anti-TG antibodies: thyroid function</li>
+  <li>ALT, AST, bilirubin: liver function</li>
+  <li>Lipid profile: fat metabolism and cardiovascular risks</li>
+  <li>Ferritin, transferrin: iron stores and transport</li>
+  <li>Vitamin D3: important for immunity, energy, bone tissue and overall well-being</li>
+  <li>Glucose, insulin, glycated haemoglobin: carbohydrate metabolism and insulin resistance risks</li>
+  <li>C-reactive protein, homocysteine: markers of systemic inflammation and vascular risks</li>
+</ul>
+<p>If you are planning not a one-off procedure but long-term, comprehensive care for your skin, hair and general condition, this check-up helps you understand where to start.</p>`,
+  },
+  {
+    title: 'Device-based cosmetology',
+    body: `
+<p>Modern devices for rejuvenation, lifting and skin care for the face and body. A cosmetologist will choose the device and programme for your goal.</p>
+<p>This category includes:</p>
+<ul>
+  <li>LED therapy on Heleo4 and Revixan devices</li>
+  <li>Ultrasound SMAS lifting: skin tightening with high-frequency ultrasound waves</li>
+  <li>IPL photorejuvenation: addressing age-related changes</li>
+  <li>Microneedle RF lifting: non-surgical lifting of the face, neck and décolleté</li>
+  <li>Microcurrent therapy: rejuvenation and prevention of skin ageing on the face, neck and décolleté</li>
+  <li>Device-based treatment of acne and vascular conditions</li>
+  <li>LPG massage for the face and body</li>
+  <li>NeoGen plasma rejuvenation</li>
+  <li>MeDioStar Monolith laser rejuvenation</li>
+</ul>
+<p><a class="accent" href="/cosmetology" hreflang="ru">Learn more (in Russian) →</a><br>
+<a href="/lifting" hreflang="ru">Non-surgical facelift (in Russian) →</a><br>
+<a href="/rubcy-posle-akne" hreflang="ru">Acne scar treatment (in Russian) →</a></p>`,
+  },
+  {
+    title: 'Injectable cosmetology',
+    body: `
+<p>Procedures for skin hydration and tone and for facial contouring with certified products. The doctor chooses the technique and product at the consultation.</p>
+<p>This category includes (pages in Russian):</p>
+<ul>
+  <li><a href="/biorevitalization" hreflang="ru">Biorevitalization</a></li>
+  <li><a href="/mezoterapiya" hreflang="ru">Mesotherapy</a></li>
+  <li><a href="/konturnaya-plastika" hreflang="ru">Facial contouring</a></li>
+  <li><a href="/plazma" hreflang="ru">Plasma lifting (PRP therapy)</a></li>
+  <li><a href="/lipolitiki" hreflang="ru">Lipolytic injections</a></li>
+  <li><a href="/kollagenoterapiya" hreflang="ru">Collagen therapy</a></li>
+  <li><a href="/kollagenostimulyatory" hreflang="ru">Collagen stimulators</a></li>
+  <li><a href="/nitevoy-lifting" hreflang="ru">Thread lifting</a></li>
+  <li><a href="/botulino" hreflang="ru">Botulinum therapy</a></li>
+  <li><a href="/ozonoterapiya" hreflang="ru">Ozone therapy</a></li>
+</ul>
+<p><a href="/injections" hreflang="ru">Learn more (in Russian) →</a></p>`,
+  },
+  {
+    title: 'Aesthetic cosmetology',
+    body: `
+<p>Facial cleansing, peels and massages for regular care of the skin of the face and body. A specialist will choose procedures for your goal.</p>
+<p>This category includes:</p>
+<ul>
+  <li>Massages: classic and medical</li>
+  <li>LPG massage for the face and body</li>
+  <li>Peels</li>
+  <li>Facial cleansing</li>
+  <li>Microcurrent therapy</li>
+</ul>
+<p><a href="/estetica" hreflang="ru">Learn more (in Russian) →</a><br>
+<a href="/massage" hreflang="ru">More about face and body massage (in Russian) →</a></p>`,
+  },
+  {
+    title: 'Permanent make-up',
+    body: `
+<p>Permanent make-up for brows and lips. Before the procedure, the artist draws a sketch right on your face and selects the pigment, so you can see the shape and shade in advance.</p>
+<p><a href="/permanent" hreflang="ru">Learn more (in Russian) →</a></p>`,
+  },
+  {
+    title: 'Hyperhidrosis treatment',
+    body: `
+<p>Excessive sweating can make it hard to feel confident. Book a consultation: the doctor will explain which treatment is right for you.</p>
+<p><a href="/en/#contact">Book a consultation →</a></p>`,
+  },
+  {
+    title: 'Ear piercing',
+    body: `
+<p>Earlobe piercing with the Inverness system for children and adults. We use sterile single-use cartridges, and for our youngest guests there is a play area and cartoons.</p>
+<p><a href="/piercing" hreflang="ru">Learn more (in Russian) →</a></p>`,
+  },
+  {
+    title: 'Laser hair removal',
+    body: `
+<p>Laser hair removal at all three branches of the clinic, each with its own laser. A specialist will choose the device and settings based on your skin phototype and hair structure.</p>
+<p>This category includes:</p>
+<ul><li>Laser hair removal with an alexandrite laser and a diode laser</li></ul>
+<p><a href="/lazer" hreflang="ru">More about hair removal at A&amp;J (in Russian) →</a><br>
+<a href="/lazer_aleksandrit" hreflang="ru">More about the alexandrite laser at A&amp;J (in Russian) →</a></p>`,
+  },
+  {
+    title: 'Podology',
+    body: `
+<p>A podologist can help with ingrown nails, nail fungus, calluses and corns. We also offer medical and hygienic pedicures.</p>
+<p><a href="/pedikur" hreflang="ru">Learn more (in Russian) →</a></p>`,
+  },
+  {
+    title: 'Custom orthopaedic insoles',
+    body: `
+<p>Insoles are made to order for your feet. Before making them, the specialist examines and measures your feet and assesses your gait.</p>
+<p><a href="/orto" hreflang="ru">Learn more (in Russian) →</a></p>`,
+  },
+  {
+    title: 'Pelvic floor muscle strengthening with BTL Emsella',
+    body: `
+<p>Pelvic floor muscle strengthening for women and men on the BTL Emsella chair. You stay fully clothed during the procedure.</p>
+<p><strong>For women:</strong></p>
+<ul>
+  <li>Treatment of urinary incontinence</li>
+  <li>Sexual dysfunction</li>
+  <li>Pelvic floor muscle weakness</li>
+  <li>Postpartum recovery</li>
+</ul>
+<p><strong>For men:</strong></p>
+<ul>
+  <li>Treatment of urinary incontinence</li>
+  <li>Prevention and treatment of prostatitis</li>
+  <li>Improving the quality of intimate life</li>
+  <li>Pelvic pain</li>
+</ul>
+<p><a href="/emsella" hreflang="ru">Learn more (in Russian) →</a></p>`,
+  },
+];

@@ -1,34 +1,39 @@
 ---
 import { img, type ImageKey } from '../data/images';
+import { getLang } from '../i18n';
+const en = getLang(Astro.url) === 'en';
 
 // Фото филиала на Карла Либкнехта, 28 — показываются как «сторис».
 // Чтобы добавить фото: положите webp в public/images, впишите его в images.ts и сюда.
 const photos: { key: ImageKey; alt: string }[] = [
-  { key: 'clinicLounge', alt: 'Зона ожидания с зеркалами' },
-  { key: 'clinicLogo', alt: 'Логотип A&J и цветы на ресепшене' },
-  { key: 'clinicVolnewmer', alt: 'Аппарат Volnewmer в кабинете' },
-  { key: 'clinicWashbasins', alt: 'Раковины и подсветка' },
-  { key: 'clinicTeam', alt: 'Администраторы на ресепшене' },
-  { key: 'clinicBalloons', alt: 'Праздник в клинике A&J' },
-  { key: 'clinicHall', alt: 'Холл клиники' },
-  { key: 'clinicTerminal', alt: 'Ресепшен с логотипом A&J' },
+  { key: 'clinicLounge', alt: en ? 'Waiting area with mirrors' : 'Зона ожидания с зеркалами' },
+  { key: 'clinicLogo', alt: en ? 'A&J logo and flowers at the reception' : 'Логотип A&J и цветы на ресепшене' },
+  { key: 'clinicVolnewmer', alt: en ? 'Volnewmer device in the treatment room' : 'Аппарат Volnewmer в кабинете' },
+  { key: 'clinicWashbasins', alt: en ? 'Washbasins and lighting' : 'Раковины и подсветка' },
+  { key: 'clinicTeam', alt: en ? 'Administrators at the reception' : 'Администраторы на ресепшене' },
+  { key: 'clinicBalloons', alt: en ? 'Celebration at A&J clinic' : 'Праздник в клинике A&J' },
+  { key: 'clinicHall', alt: en ? 'Clinic hall' : 'Холл клиники' },
+  { key: 'clinicTerminal', alt: en ? 'Reception with the A&J logo' : 'Ресепшен с логотипом A&J' },
 ];
+const t = en
+  ? { title: 'A clinic you want to come back&nbsp;to', caption: 'Photos of the branch at&nbsp;28&nbsp;Karla Libknekhta&nbsp;St', prev: 'Previous photo', next: 'Next photo', role: 'carousel', region: 'Clinic photos, swipe left and right' }
+  : { title: 'Клиника, в&nbsp;которую хочется возвращаться', caption: 'Фотографии филиала на&nbsp;ул.&nbsp;Карла Либкнехта,&nbsp;28', prev: 'Предыдущее фото', next: 'Следующее фото', role: 'карусель', region: 'Фото клиники, листайте влево и вправо' };
 ---
 <section class="stories" id="gallery" aria-labelledby="stories-title">
   <div class="container">
     <div class="stories__head">
       <div>
-        <h2 class="stories__title" id="stories-title">Клиника, в&nbsp;которую хочется возвращаться</h2>
+        <h2 class="stories__title" id="stories-title" set:html={t.title} />
         <p class="stories__caption">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-          Фотографии филиала на&nbsp;ул.&nbsp;Карла Либкнехта,&nbsp;28
+          <Fragment set:html={t.caption} />
         </p>
       </div>
       <div class="stories__nav">
-        <button class="stories__btn" type="button" data-prev aria-label="Предыдущее фото">
+        <button class="stories__btn" type="button" data-prev aria-label={t.prev}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
         </button>
-        <button class="stories__btn" type="button" data-next aria-label="Следующее фото">
+        <button class="stories__btn" type="button" data-next aria-label={t.next}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
         </button>
       </div>
@@ -39,7 +44,7 @@ const photos: { key: ImageKey; alt: string }[] = [
     </div>
   </div>
 
-  <div class="stories__viewport" tabindex="0" role="region" aria-roledescription="карусель" aria-label="Фото клиники, листайте влево и вправо" data-viewport>
+  <div class="stories__viewport" tabindex="0" role="region" aria-roledescription={t.role} aria-label={t.region} data-viewport>
     <ul class="stories__track" data-track>
       {photos.map((p, i) => (
         <li class="story" data-index={i}>

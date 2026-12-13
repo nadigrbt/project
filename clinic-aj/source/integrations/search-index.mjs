@@ -61,7 +61,7 @@ export default function searchIndex() {
         const pages = [];
         for (const file of readdirSync(out).filter((n) => n.endsWith('.html')).sort()) {
           const slug = file.slice(0, -5);
-          if (slug === 'index' || slug === '404' || /-tilda$/.test(slug)) continue;
+          if (slug === 'index' || slug === 'en' || slug === '404' || /-tilda$/.test(slug)) continue; // английские страницы (/en/) в русский поиск не берём
           const html = readFileSync(join(out, file), 'utf8');
           // noindex у самой страницы (на тестовой копии noindex стоит везде, его не учитываем)
           if (/<html[^>]*data-page-noindex/.test(html)) continue;

@@ -23,6 +23,11 @@ Options -Indexes
   RewriteCond %{THE_REQUEST} \s/index(\.html)?[\s?] [NC]
   RewriteRule ^ / [L,R=301]
 
+  # 1в. Английская версия (13.12): главная — /en/ (файл en/index.html), страницы — /en/lpg → en/lpg.html (правило 2).
+  #     /en без косой черты Apache сам ведёт на /en/ (это папка); дубли /en/index и /en/index.html → /en/
+  RewriteCond %{THE_REQUEST} \s/en/index(\.html)?[\s?] [NC]
+  RewriteRule ^ /en/ [L,R=301]
+
   # 2. Адреса как на Тильде: /lpg открывает lpg.html
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
@@ -31,7 +36,7 @@ Options -Indexes
 
   # 3. Если кто-то зайдёт на /lpg.html — перекидываем на /lpg
   RewriteCond %{THE_REQUEST} \s/([^\s?]+)\.html[\s?] [NC]
-  RewriteCond %1 !^index$
+  RewriteCond %1 !^(en/)?index$
   RewriteRule ^ /%1 [L,R=301]
 </IfModule>
 

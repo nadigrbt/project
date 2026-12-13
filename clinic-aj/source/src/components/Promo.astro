@@ -1,19 +1,38 @@
 ---
 import { site } from '../data/site';
 import { img } from '../data/images';
+import { getLang } from '../i18n';
+// Английская версия (/en/, 13.12): страница Volnewmer пока только на русском
+const t = getLang(Astro.url) === 'en'
+  ? {
+      eyebrow: 'First in Murmansk',
+      lead: 'A new-generation device for non-surgical facial lifting and improving skin quality.',
+      more: 'About the procedure (in Russian)', deviceAlt: 'Volnewmer RF lifting device',
+      bandTitle: 'Lab tests right at the clinic',
+      bandSub: 'Body check-up before a course of procedures · Helix laboratory · 28 Karla Libknekhta St · Tuesday, Thursday, Saturday from 9:00 to 11:00',
+      bandBtn: 'Book a check-up',
+    }
+  : {
+      eyebrow: 'Впервые в Мурманске',
+      lead: 'Аппарат нового поколения для безоперационной подтяжки лица и улучшения качества кожи.',
+      more: 'Узнать о процедуре', deviceAlt: 'Аппарат Volnewmer для RF-лифтинга',
+      bandTitle: 'Анализы прямо в клинике',
+      bandSub: 'Чек-ап организма перед курсом процедур · лаборатория «Хеликс» · Карла Либкнехта, 28 · вторник, четверг, суббота с 09:00 до 11:00',
+      bandBtn: 'Записаться на чек-ап',
+    };
 ---
 <section class="promo">
   <div class="promo__top">
     <div class="container promo__top-inner">
         <div class="promo__text">
-          <p class="promo__eyebrow">Впервые в Мурманске</p>
+          <p class="promo__eyebrow">{t.eyebrow}</p>
           <h2 class="promo__title">Volnewmer</h2>
-          <p class="promo__lead">Аппарат нового поколения для безоперационной подтяжки лица и улучшения качества кожи.</p>
-          <a class="promo__btn" href="/volnewmer">Узнать о процедуре</a>
+          <p class="promo__lead">{t.lead}</p>
+          <a class="promo__btn" href="/volnewmer">{t.more}</a>
         </div>
         <div class="promo__visual">
           <img class="promo__woman" src={img('promoWoman')} alt="" aria-hidden="true" width="700" height="700" loading="lazy" />
-          <img class="promo__device" src={img('promoDevice')} alt="Аппарат Volnewmer для RF-лифтинга" width="800" height="800" loading="lazy" />
+          <img class="promo__device" src={img('promoDevice')} alt={t.deviceAlt} width="800" height="800" loading="lazy" />
         </div>
     </div>
   </div>
@@ -21,10 +40,10 @@ import { img } from '../data/images';
   <div class="promo__band">
     <div class="container promo__band-inner">
         <div class="promo__band-text">
-          <h3 class="promo__band-title">Анализы прямо в клинике</h3>
-          <p class="promo__band-sub">Чек-ап организма перед курсом процедур · лаборатория «Хеликс» · Карла Либкнехта, 28 · вторник, четверг, суббота с 09:00 до 11:00</p>
+          <h3 class="promo__band-title">{t.bandTitle}</h3>
+          <p class="promo__band-sub">{t.bandSub}</p>
         </div>
-        <a class="promo__band-btn" href={site.bookingUrl} target="_blank" rel="noopener">Записаться на чек-ап</a>
+        <a class="promo__band-btn" href={site.bookingUrl} target="_blank" rel="noopener">{t.bandBtn}</a>
     </div>
   </div>
 </section>

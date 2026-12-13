@@ -32,26 +32,29 @@ try {
   }
 
   var state = load();
+  // Английская версия сайта (/en/): надписи по-английски по <html lang="en">
+  var EN = html.lang === 'en';
+  function T(ru, en) { return EN ? en : ru; }
 
   function panel() {
     var p = document.createElement('div');
     p.className = 'a11y-panel';
     p.setAttribute('role', 'region');
-    p.setAttribute('aria-label', 'Настройки версии для слабовидящих');
+    p.setAttribute('aria-label', T('Настройки версии для слабовидящих', 'Low vision settings'));
     p.innerHTML =
       '<div class="a11y-panel__in">' +
-        '<div class="a11y-panel__group"><span>Шрифт:</span>' +
-          '<button type="button" data-a11y-size="1" aria-label="Обычный размер шрифта">А</button>' +
-          '<button type="button" data-a11y-size="2" aria-label="Крупный шрифт">А+</button>' +
-          '<button type="button" data-a11y-size="3" aria-label="Очень крупный шрифт">А++</button>' +
+        '<div class="a11y-panel__group"><span>' + T('Шрифт:', 'Text size:') + '</span>' +
+          '<button type="button" data-a11y-size="1" aria-label="' + T('Обычный размер шрифта', 'Normal text') + '">' + T('А', 'A') + '</button>' +
+          '<button type="button" data-a11y-size="2" aria-label="' + T('Крупный шрифт', 'Large text') + '">' + T('А+', 'A+') + '</button>' +
+          '<button type="button" data-a11y-size="3" aria-label="' + T('Очень крупный шрифт', 'Extra large text') + '">' + T('А++', 'A++') + '</button>' +
         '</div>' +
-        '<div class="a11y-panel__group"><span>Цвет:</span>' +
-          '<button type="button" data-a11y-theme="bw" class="a11y-sw a11y-sw--bw" aria-label="Чёрным по белому">Ц</button>' +
-          '<button type="button" data-a11y-theme="wb" class="a11y-sw a11y-sw--wb" aria-label="Белым по чёрному">Ц</button>' +
-          '<button type="button" data-a11y-theme="blue" class="a11y-sw a11y-sw--blue" aria-label="Тёмно-синим по голубому">Ц</button>' +
+        '<div class="a11y-panel__group"><span>' + T('Цвет:', 'Colour:') + '</span>' +
+          '<button type="button" data-a11y-theme="bw" class="a11y-sw a11y-sw--bw" aria-label="' + T('Чёрным по белому', 'Black on white') + '">' + T('Ц', 'C') + '</button>' +
+          '<button type="button" data-a11y-theme="wb" class="a11y-sw a11y-sw--wb" aria-label="' + T('Белым по чёрному', 'White on black') + '">' + T('Ц', 'C') + '</button>' +
+          '<button type="button" data-a11y-theme="blue" class="a11y-sw a11y-sw--blue" aria-label="' + T('Тёмно-синим по голубому', 'Dark blue on light blue') + '">' + T('Ц', 'C') + '</button>' +
         '</div>' +
-        '<div class="a11y-panel__group"><span>Изображения:</span>' +
-          '<button type="button" data-a11y-img aria-label="Показывать изображения">Вкл</button>' +
+        '<div class="a11y-panel__group"><span>' + T('Изображения:', 'Images:') + '</span>' +
+          '<button type="button" data-a11y-img aria-label="' + T('Показывать изображения', 'Show images') + '">' + T('Вкл', 'On') + '</button>' +
         '</div>' +
       '</div>';
     document.body.insertBefore(p, document.body.firstChild);
@@ -70,14 +73,14 @@ try {
       p.querySelectorAll('[data-a11y-size]').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.a11ySize === +state.size)); });
       p.querySelectorAll('[data-a11y-theme]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.a11yTheme === state.theme)); });
       var ib = p.querySelector('[data-a11y-img]');
-      ib.textContent = state.img ? 'Вкл' : 'Выкл';
+      ib.textContent = state.img ? T('Вкл', 'On') : T('Выкл', 'Off');
       ib.setAttribute('aria-pressed', String(state.img));
     }
     document.querySelectorAll('.a11y-btn').forEach(function (b) {
-      var label = state.on ? 'Обычная версия сайта' : 'Версия для слабовидящих';
+      var label = state.on ? T('Обычная версия сайта', 'Standard version') : T('Версия для слабовидящих', 'Low vision version');
       b.setAttribute('aria-label', label);
       b.title = label;
-      b.querySelector('.a11y-btn__text').textContent = state.on ? 'Обычная версия' : 'Для слабовидящих';
+      b.querySelector('.a11y-btn__text').textContent = state.on ? T('Обычная версия', 'Standard version') : T('Для слабовидящих', 'Low vision');
     });
   }
 

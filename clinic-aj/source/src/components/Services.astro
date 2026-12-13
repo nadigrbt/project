@@ -1,9 +1,12 @@
 ---
-import { services } from '../data/services';
+import { services as servicesRu, servicesEn } from '../data/services';
+import { getLang } from '../i18n';
+const en = getLang(Astro.url) === 'en';
+const services = en ? servicesEn : servicesRu;
 ---
 <section class="services" id="uslugi">
   <div class="container">
-    <h2 class="section-title services__title">Наши услуги</h2>
+    <h2 class="section-title services__title">{en ? 'Our services' : 'Наши услуги'}</h2>
 
     <div class="services__list">
       {services.map((s) => (

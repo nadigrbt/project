@@ -1,11 +1,24 @@
+---
+import { getLang } from '../i18n';
+const en = getLang(Astro.url) === 'en';
+---
 <section class="edu">
   <div class="container">
+    {en ? (
+    <p>
+      Dreaming of becoming a cosmetologist and making the world more beautiful?<br />
+      A&amp;J aesthetic cosmetology clinic has opened its own Training Centre!<br />
+      Training takes place on the clinic’s medical devices, with models and under doctors’ supervision.<br />
+      <a href="/education" hreflang="ru">Training centre in Murmansk (in Russian)</a>
+    </p>
+    ) : (
     <p>
       Мечтаете стать косметологом и делать мир прекраснее?<br />
       На базе клиники эстетической косметологии A&amp;J открыт Учебный центр!<br />
       Обучение проходит на медицинских аппаратах клиники, с моделями и под контролем врачей.<br />
       <a href="/education">Учебный центр в Мурманске</a>
     </p>
+    )}
   </div>
 </section>
 
