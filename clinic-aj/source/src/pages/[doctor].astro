@@ -25,13 +25,13 @@ const exp = experience(d);
 const photo = d.photo ? img(d.photo as any) : undefined;
 const initials = d.name.split(' ').filter((w) => !w.startsWith('(')).slice(0, 2).map((w) => w[0]).join('');
 const others = doctors.filter((x) => x.slug !== d.slug);
-const role = spec ? spec.toLowerCase() : 'специалист';
+const role = spec ? spec.toLowerCase() : d.position ? d.position.toLowerCase() : 'специалист';
 
-const title = spec
+const title = spec || d.position
   ? `${d.name} — ${role} | A&J, Мурманск`
   : `${d.name} — специалист клиники A&J в Мурманске`;
 const description = [
-  `${d.name}${d.position ? `, ${d.position.toLowerCase()}` : ''}${spec ? `, ${role}` : ', специалист'} клиники эстетической косметологии A&J в Мурманске.`,
+  `${d.name}${d.position ? `, ${d.position.toLowerCase()}` : ''}${spec ? `, ${role}` : d.position ? '' : ', специалист'} клиники эстетической косметологии A&J в Мурманске.`,
   exp ? `${exp}.` : '',
   'Запишитесь онлайн или по номеру 78-70-30',
 ].filter(Boolean).join(' ');
@@ -63,15 +63,15 @@ const jsonLd = [
 
     <div class="container in-hero">
       <div class="in-hero__text">
-        <p class="cs-eyebrow">{d.position ?? 'Специалист клиники A&J'}</p>
-        <h1 class="cs-hero__title">{d.name} <span>{spec || '[специальность — уточнить у клиники]'}</span></h1>
+        <p class="cs-eyebrow">{spec && d.position ? d.position : 'Специалист клиники A&J'}</p>
+        <h1 class="cs-hero__title">{d.name} <span>{spec || d.position || '[специальность — уточнить у клиники]'}</span></h1>
         {(exp || d.category) && (
           <ul class="dr-facts">
             {exp && <li>{exp}</li>}
             {d.category && <li>{d.category}</li>}
           </ul>
         )}
-        <p class="cs-hero__lead">Ведёт приём в клинике эстетической косметологии A&amp;J в Мурманске.</p>
+        <p class="cs-hero__lead">{d.lead ?? 'Ведёт приём в клинике эстетической косметологии A&J в Мурманске.'}</p>
         <div class="cs-actions">
           <a class="cs-btn" href={site.bookingUrl} target="_blank" rel="noopener">Записаться онлайн</a>
           <a class="cs-phone" href={site.phone.href}>
