@@ -3,32 +3,65 @@ import Header from './Header.astro';
 import Socials from './Socials.astro';
 import { site } from '../data/site';
 import { img } from '../data/images';
+import { getLang } from '../i18n';
 
-const benefits = [
+const en = getLang(Astro.url) === 'en';
+const benefitsRu = [
   '> 30 видов услуг',
   'Ведущие специалисты в&nbsp;области косметологии',
   'Современное проф. оборудование',
   'Индивидуальный подход для&nbsp;каждого пациента',
 ];
-const links = [
+const linksRu = [
   { label: 'Контакты', href: '#contact' },
   { label: 'Наши врачи', href: '/vrachi' },
   { label: 'Блог', href: '/blog' },
 ];
+// Английская главная (/en/, 13.12). Врачи и блог пока только на русском — ссылки ведут на русские страницы.
+const benefits = en
+  ? [
+      '30+ types of services',
+      'Leading specialists in&nbsp;cosmetology',
+      'Modern professional equipment',
+      'An individual approach to&nbsp;every patient',
+    ]
+  : benefitsRu;
+const links = en
+  ? [
+      { label: 'Contacts', href: '#contact' },
+      { label: 'Our doctors', href: '/vrachi' },
+      { label: 'Blog', href: '/blog' },
+    ]
+  : linksRu;
+const t = en
+  ? {
+      eyebrow: 'Medicine &amp;&nbsp;cosmetology · Murmansk',
+      title: 'Aesthetic cosmetology clinic', city: 'in&nbsp;Murmansk',
+      lead: 'A licensed medical clinic. Highly qualified specialists and&nbsp;certified equipment.',
+      book: 'Book online', or: 'or call us', doctorsAlt: 'A&J clinic specialists',
+      blogNote: 'Our blog (in Russian) answers your most popular questions',
+    }
+  : {
+      eyebrow: 'Медицина и&nbsp;косметология · Мурманск',
+      title: 'Клиника эстетической косметологии', city: 'в&nbsp;Мурманске',
+      lead: 'Клиника с медицинской лицензией. Высококвалифицированные специалисты и&nbsp;сертифицированное оборудование.',
+      book: 'Записаться онлайн', or: 'или позвоните', doctorsAlt: 'Специалисты клиники A&J',
+      blogNote: 'В блоге отвечаем на&nbsp;ваши популярные вопросы',
+    };
 ---
 <section class="hero">
   <Header />
 
   <div class="hero__top container">
     <div class="hero__text">
-      <p class="hero__eyebrow">Медицина и&nbsp;косметология · Мурманск</p>
-      <h1 class="hero__title">Клиника эстетической косметологии <span class="hero__city">в&nbsp;Мурманске</span></h1>
-      <p class="hero__lead">Клиника с медицинской лицензией. Высококвалифицированные специалисты и&nbsp;сертифицированное оборудование.</p>
+      <p class="hero__eyebrow" set:html={t.eyebrow} />
+      <h1 class="hero__title">{t.title} <span class="hero__city" set:html={t.city} /></h1>
+      <p class="hero__lead" set:html={t.lead} />
 
       <div class="hero__actions">
-        <a class="hero__btn" href={site.bookingUrl} target="_blank" rel="noopener">Записаться онлайн</a>
+        <a class="hero__btn" href={site.bookingUrl} target="_blank" rel="noopener">{t.book}</a>
         <a class="hero__phone" href={site.phone.href}>
-          <span class="hero__phone-label">или позвоните</span>
+          <span class="hero__phone-label">{t.or}</span>
           <span class="hero__phone-num">{site.phone.display}</span>
         </a>
       </div>
@@ -42,7 +75,7 @@ const links = [
 
     <div class="hero__visual">
       <img class="hero__letters" src={img('heroLetters')} alt="" aria-hidden="true" width="1200" height="608" />
-      <img class="hero__doctors" src={img('heroDoctors')} alt="Специалисты клиники A&J" width="600" height="838" fetchpriority="high" />
+      <img class="hero__doctors" src={img('heroDoctors')} alt={t.doctorsAlt} width="600" height="838" fetchpriority="high" />
     </div>
   </div>
 
@@ -55,7 +88,7 @@ const links = [
             <img class="arrow-link__arrow" src={img('arrow')} alt="" width="50" height="6" />
           </a>
         ))}
-        <p class="hero__blog-note">В блоге отвечаем на&nbsp;ваши популярные вопросы</p>
+        <p class="hero__blog-note" set:html={t.blogNote} />
       </div>
       <Socials class="hero__socials" size={36} gap={24} />
     </div>

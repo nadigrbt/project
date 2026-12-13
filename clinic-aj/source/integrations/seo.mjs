@@ -1,6 +1,9 @@
 // SEO после сборки (28.10): sitemap.xml и разметка schema.org для поисковиков.
 // Работает сам при каждой сборке (npm run build и npm run preview-build), страницы править не нужно:
 //   • sitemap.xml — все страницы без noindex (копии Тильды «-tilda» и 404 в него не попадают);
+//     у страниц, у которых есть английская пара (/en/…), — ссылки hreflang ru / en / x-default (13.12);
+//   • английская главная: en.html переносится в en/index.html, чтобы адрес /en/ открывался и на Timeweb,
+//     и на GitHub Pages (рядом лежат en/<страница>.html);
 //   • хлебные крошки (BreadcrumbList) — берутся из блока крошек на странице;
 //   • вопросы и ответы (FAQPage) — из блока «Что обычно спрашивают» (section.in-faq);
 //   • тип страницы — услуга (Service), статья блога (BlogPosting) или курс (Course), см. PAGE_TYPES ниже.
@@ -8,7 +11,7 @@
 // (это требование Яндекса и Google). Данные о самой клинике (адреса, телефон, часы) — в layouts/Base.astro.
 //
 // Новая страница услуги: добавить её адрес в PAGE_TYPES.service, статьи блога и курсы определяются по началу адреса.
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync, existsSync, mkdirSync, renameSync } from 'node:fs';
 import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
@@ -52,7 +55,7 @@ const h1Main = (html) => {
 };
 
 const breadcrumbs = (html, url, site) => {
-  const nav = html.match(/<nav[^>]*aria-label="Хлебные крошки"[^>]*>([\s\S]*?)<\/nav>/);
+  const nav = html.match(/<nav[^>]*aria-label="(?:Хлебные крошки|Breadcrumbs)"[^>]*>([\s\S]*?)<\/nav>/);
   if (!nav) return null;
   const items = [...nav[1].matchAll(/<a[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/g)].map((m) => ({
     name: text(m[2]),
@@ -92,11 +95,15 @@ const faq = (html) => {
   };
 };
 
-const pageType = (slug, html, url, site) => {
+const pageType = (fullSlug, html, url, site) => {
+  // Английские страницы (en/…) размечаются так же, как русские, но с языком en
+  const en = fullSlug.startsWith('en/');
+  const slug = fullSlug.replace(/^en\//, '');
+  const lang = en ? 'en' : 'ru';
   const name = h1Main(html);
   const description = meta(html, 'description');
   const image = meta(html, 'og:image');
-  const provider = { '@type': 'MedicalClinic', '@id': CLINIC_ID(site), name: 'Клиника эстетической косметологии A&J', url: `${site}/` };
+  const provider = { '@type': 'MedicalClinic', '@id': CLINIC_ID(site), name: en ? 'A&J Aesthetic Cosmetology Clinic' : 'Клиника эстетической косметологии A&J', url: en ? `${site}/en/` : `${site}/` };
 
   if (PAGE_TYPES.service.includes(slug)) {
     return {
@@ -108,13 +115,14 @@ const pageType = (slug, html, url, site) => {
       url,
       image,
       provider,
-      areaServed: { '@type': 'City', name: 'Мурманск' },
+      areaServed: { '@type': 'City', name: en ? 'Murmansk' : 'Мурманск' },
+      inLanguage: lang,
     };
   }
   if (slug.startsWith('blog-')) {
     // «Отвечает Валерия Смыкова, главный врач клиники…» — автор с самой страницы
     const by = html.match(/class="bp-hero__author"[^>]*>([\s\S]*?)<\/p>/);
-    const [, person, job] = (by ? text(by[1]) : '').match(/^Отвечает\s+([^,]+),\s*(.+)$/) || [];
+    const [, person, job] = (by ? text(by[1]) : '').match(/^(?:Отвечает|Answered by)\s+([^,]+),\s*(.+)$/) || [];
     return {
       '@context': 'https://schema.org',
       '@type': 'BlogPosting',
@@ -123,7 +131,7 @@ const pageType = (slug, html, url, site) => {
       url,
       mainEntityOfPage: url,
       image,
-      inLanguage: 'ru',
+      inLanguage: lang,
       author: person
         ? { '@type': 'Person', name: person.trim(), jobTitle: job.trim(), worksFor: { '@id': CLINIC_ID(site) } }
         : provider,
@@ -137,8 +145,8 @@ const pageType = (slug, html, url, site) => {
       name,
       description,
       url,
-      inLanguage: 'ru',
-      provider: { '@type': 'Organization', name: 'Учебный центр клиники A&J', sameAs: `${site}/education` },
+      inLanguage: lang,
+      provider: { '@type': 'Organization', name: en ? 'A&J Clinic Training Centre' : 'Учебный центр клиники A&J', sameAs: `${site}/education` },
     };
   }
   return null;
@@ -147,7 +155,7 @@ const pageType = (slug, html, url, site) => {
 // Дата последнего изменения страницы для sitemap — из истории git (если git недоступен, дата сборки)
 const lastmod = (root, slug) => {
   // Страницы врачей собираются из одного шаблона и data/doctors.ts
-  const src = slug.startsWith('vrach-') ? 'src/pages/[doctor].astro src/data/doctors.ts' : `src/pages/${slug}.astro`;
+  const src = slug.startsWith('vrach-') ? 'src/pages/[doctor].astro src/data/doctors.ts' : slug === 'en/index' ? 'src/pages/en/index.astro' : `src/pages/${slug}.astro`;
   try {
     const d = execSync(`git log -1 --format=%cs -- ${src.split(' ').map((p) => `"${p}"`).join(' ')}`, { cwd: root, stdio: ['ignore', 'pipe', 'ignore'] })
       .toString()
@@ -170,21 +178,32 @@ export default function seo() {
       'astro:build:done': ({ dir }) => {
         const out = fileURLToPath(dir);
         const urls = [];
-        for (const file of readdirSync(out).filter((n) => n.endsWith('.html')).sort()) {
+        // Английская главная: en.html → en/index.html (адрес /en/)
+        if (existsSync(join(out, 'en.html'))) {
+          mkdirSync(join(out, 'en'), { recursive: true });
+          renameSync(join(out, 'en.html'), join(out, 'en', 'index.html'));
+        }
+        const enDir = join(out, 'en');
+        const files = [
+          ...readdirSync(out).filter((n) => n.endsWith('.html')),
+          ...(existsSync(enDir) ? readdirSync(enDir).filter((n) => n.endsWith('.html')).map((n) => `en/${n}`) : []),
+        ].sort();
+        for (const file of files) {
           const slug = file.slice(0, -5);
           const path = join(out, file);
           let html = readFileSync(path, 'utf8');
-          const url = slug === 'index' ? `${site}/` : `${site}/${slug}`;
+          const url = slug === 'index' ? `${site}/` : slug === 'en/index' ? `${site}/en/` : `${site}/${slug}`;
           // noindex у самой страницы (проп noindex в Base.astro); на тестовой копии noindex стоит везде, его не учитываем
           const noindex = /<html[^>]*data-page-noindex/.test(html) || (process.env.PUBLIC_NOINDEX !== '1' && /<meta name="robots" content="noindex/.test(html));
 
           if (slug !== '404' && !noindex) urls.push({ url, lastmod: lastmod(root, slug) });
           // Копии Тильды и 404 не размечаем: их нет в поиске
           if (slug === '404' || /-tilda$/.test(slug)) continue;
+          const typeSlug = slug === 'en/index' ? 'en/' : slug;
 
           // Если страница уже размечена сама (проп jsonLd в Base.astro), такой же тип второй раз не добавляем
           const has = (type) => new RegExp(`"@type":(\\[[^\\]]*)?"${type}"`).test(html);
-          const blocks = [breadcrumbs(html, url, site), pageType(slug, html, url, site), faq(html)]
+          const blocks = [breadcrumbs(html, url, site), pageType(typeSlug, html, url, site), faq(html)]
             .filter(Boolean)
             .filter((b) => !has(b['@type']));
           if (!blocks.length) continue;
@@ -197,10 +216,23 @@ export default function seo() {
 
         // Главная — первой
         urls.sort((a, b) => (a.url === `${site}/` ? -1 : b.url === `${site}/` ? 1 : 0));
+        // Пары страниц RU ↔ EN: https://clinic-aj.ru/lpg ↔ https://clinic-aj.ru/en/lpg, главная ↔ /en/
+        const all = new Set(urls.map((u) => u.url));
+        const enOf = (u) => (u === `${site}/` ? `${site}/en/` : u.replace(site, `${site}/en`));
+        const ruOf = (u) => (u === `${site}/en/` ? `${site}/` : u.replace(`${site}/en/`, `${site}/`));
+        const alts = (u) => {
+          const isEn = u.startsWith(`${site}/en/`);
+          const ru = isEn ? ruOf(u) : u;
+          const en = isEn ? u : enOf(u);
+          if (!all.has(ru) || !all.has(en)) return '';
+          return [['ru', ru], ['en', en], ['x-default', ru]]
+            .map(([l, h]) => `<xhtml:link rel="alternate" hreflang="${l}" href="${h}"/>`)
+            .join('');
+        };
         const xml =
           '<?xml version="1.0" encoding="UTF-8"?>\n' +
-          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-          urls.map((u) => `  <url><loc>${u.url}</loc><lastmod>${u.lastmod}</lastmod></url>`).join('\n') +
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' +
+          urls.map((u) => `  <url><loc>${u.url}</loc><lastmod>${u.lastmod}</lastmod>${alts(u.url)}</url>`).join('\n') +
           '\n</urlset>\n';
         writeFileSync(join(out, 'sitemap.xml'), xml);
         console.log(`SEO: sitemap.xml (${urls.length} страниц), разметка schema.org добавлена`);

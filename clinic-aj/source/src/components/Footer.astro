@@ -2,8 +2,11 @@
 import Socials from './Socials.astro';
 import { legalLinks, site } from '../data/site';
 import { img } from '../data/images';
+import { getLang, localize, ui, legalLabelsEn } from '../i18n';
+const lang = getLang(Astro.url);
+const t = ui[lang];
 
-const nav = [
+const navRu = [
   { label: 'Услуги', href: '/#uslugi' },
   { label: 'О клинике', href: '/#about' },
   { label: 'Наши врачи', href: '/vrachi' },
@@ -11,27 +14,30 @@ const nav = [
   { label: 'Учебный центр', href: '/education' },
   { label: 'Задать вопрос', href: '/#contact', underline: true },
 ];
+// На английских страницах — английские подписи; ссылки ведут на английские страницы, где они уже есть
+const nav = lang === 'en' ? ui.en.footerNav.map((l) => ({ ...l, href: localize(l.href, 'en') })) : navRu;
+const legal = lang === 'en' ? legalLinks.map((l) => ({ ...l, label: legalLabelsEn[l.href] ?? l.label })) : legalLinks;
 ---
 <footer class="footer">
   <div class="container footer__grid">
     <div class="footer__brand">
-      <a href="/" aria-label="A&J — на главную">
-        <img src={img('footerLogo')} alt="A&J — эстетическая косметология" width="160" height="117" loading="lazy" />
+      <a href={lang === 'en' ? '/en/' : '/'} aria-label={t.home}>
+        <img src={img('footerLogo')} alt={t.footerLogoAlt} width="160" height="117" loading="lazy" />
       </a>
       <Socials size={30} gap={20} class="footer__socials" />
-      <p class="footer__note">Все фото, видео и другие персональные данные, размещены на сайте с разрешением, условий запрета не установлено.</p>
+      <p class="footer__note">{t.footerNote}</p>
     </div>
 
-    <nav class="footer__nav" aria-label="Разделы">
+    <nav class="footer__nav" aria-label={t.sections}>
       {nav.map((l) => <a class:list={{ 'is-underlined': l.underline }} href={l.href}>{l.label}</a>)}
     </nav>
 
     <div class="footer__legal">
-      <nav aria-label="Документы">
-        {legalLinks.map((l) => <a href={l.href}>{l.label}</a>)}
+      <nav aria-label={t.documents}>
+        {legal.map((l) => <a href={l.href} hreflang={lang === 'en' ? 'ru' : undefined}>{l.label}</a>)}
       </nav>
       <p class="footer__dev">
-        <a href={site.developer.url} target="_blank" rel="noopener">{site.developer.label}</a>
+        <a href={site.developer.url} target="_blank" rel="noopener">{lang === 'en' ? t.developer : site.developer.label}</a>
         <img src={img('developer')} alt="" width="81" height="81" loading="lazy" />
       </p>
     </div>

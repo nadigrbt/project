@@ -1,26 +1,32 @@
 ---
 import { mainNav, site } from '../data/site';
 import { img } from '../data/images';
+import LangSwitch from './LangSwitch.astro';
+import { getLang, localize, ui } from '../i18n';
+const lang = getLang(Astro.url);
+const t = ui[lang];
+const nav = lang === 'en' ? ui.en.nav.map((l) => ({ ...l, href: localize(l.href, 'en') })) : mainNav;
 ---
 <div class="mmenu" id="mobile-menu" hidden>
   <div class="mmenu__overlay" data-menu-close></div>
-  <aside class="mmenu__panel" role="dialog" aria-modal="true" aria-label="Меню">
-    <button class="mmenu__close" type="button" aria-label="Закрыть меню" data-menu-close></button>
+  <aside class="mmenu__panel" role="dialog" aria-modal="true" aria-label={t.menu}>
+    <button class="mmenu__close" type="button" aria-label={t.closeMenu} data-menu-close></button>
 
     <nav class="mmenu__nav">
-      {mainNav.map((l) => <a href={l.href} data-menu-close>{l.label}</a>)}
+      {nav.map((l) => <a href={l.href} data-menu-close>{l.label}</a>)}
     </nav>
+    <LangSwitch class="mmenu__lang" />
 
     <a class="mmenu__phone" href={site.phone.href}>{site.phone.display}</a>
 
     <ul class="socials mmenu__socials">
       <li><a href={site.social.instagram} target="_blank" rel="noopener" aria-label="Instagram"><img src={img('ig')} alt="" width="30" height="30" /></a></li>
-      <li><a href={site.social.vk} target="_blank" rel="noopener" aria-label="ВКонтакте"><img src={img('vk')} alt="" width="30" height="30" /></a></li>
+      <li><a href={site.social.vk} target="_blank" rel="noopener" aria-label={t.vk}><img src={img('vk')} alt="" width="30" height="30" /></a></li>
       <li><a href={site.social.telegram} target="_blank" rel="noopener" aria-label="Telegram"><img src={img('tg')} alt="" width="30" height="30" /></a></li>
       <li><a class="mmenu__max" href={site.social.max} target="_blank" rel="noopener" aria-label="MAX">MAX</a></li>
     </ul>
 
-    <a class="btn-outline mmenu__cta" href="/#contact" data-menu-close>Записаться</a>
+    <a class="btn-outline mmenu__cta" href={localize('/#contact', lang)} data-menu-close>{t.book}</a>
   </aside>
 </div>
 
@@ -81,6 +87,8 @@ import { img } from '../data/images';
 
   .mmenu__nav { display: grid; gap: 22px; }
   .mmenu__nav a { font-size: 20px; text-decoration: none; }
+  /* Переключатель RU / EN (13.12) — отдельной строкой под пунктами меню */
+  .mmenu__panel :global(.mmenu__lang) { display: flex; width: max-content; margin-top: 32px; font-size: var(--fs-body); }
   .mmenu__phone { display: inline-block; margin-top: 40px; font-size: 22px; font-weight: var(--w-medium); text-decoration: none; }
   .mmenu__socials { margin-top: 28px; gap: 18px; }
   .mmenu__max {

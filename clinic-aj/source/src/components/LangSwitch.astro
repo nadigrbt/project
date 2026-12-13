@@ -1,0 +1,44 @@
+---
+// Переключатель языка RU / EN (13.12). Стоит в шапке (компьютер) и в мобильном меню.
+// Ведёт на эту же страницу на другом языке; если английской версии страницы ещё нет —
+// на английскую главную /en/. Адреса — src/i18n/index.ts.
+import { getLang, alternates, ui } from '../i18n';
+
+interface Props { class?: string }
+const { class: cls } = Astro.props;
+const lang = getLang(Astro.url);
+const alt = alternates(Astro.url);
+const items = [
+  { code: 'ru', label: 'RU', title: 'Русская версия', href: alt.ru },
+  { code: 'en', label: 'EN', title: 'English version', href: alt.en ?? '/en/' },
+] as const;
+---
+<nav class:list={['lang-sw', cls]} aria-label={ui[lang].langLabel}>
+  {items.map((i, n) => (
+    <>
+      {n > 0 && <span class="lang-sw__sep" aria-hidden="true">/</span>}
+      {i.code === lang
+        ? <span class="lang-sw__item is-current" lang={i.code} aria-current="true">{i.label}</span>
+        : <a class="lang-sw__item" href={i.href} lang={i.code} hreflang={i.code} title={i.title}>{i.label}</a>}
+    </>
+  ))}
+</nav>
+
+<style>
+  .lang-sw {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex: none;
+    font-family: var(--font);
+    font-size: var(--fs-small);
+    font-weight: var(--w-light);
+    letter-spacing: 1px;
+    white-space: nowrap;
+  }
+  .lang-sw__item { text-decoration: none; color: inherit; transition: opacity 0.2s; }
+  a.lang-sw__item { opacity: 0.55; }
+  a.lang-sw__item:hover, a.lang-sw__item:focus-visible { opacity: 1; }
+  .lang-sw__item.is-current { font-weight: var(--w-medium); border-bottom: 1px solid currentColor; }
+  .lang-sw__sep { opacity: 0.4; }
+</style>

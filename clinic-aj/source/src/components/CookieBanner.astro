@@ -4,10 +4,12 @@
 // а если браузер его не даёт (приватный режим, запрет) — в cookie `aj_cookie_ok` на год.
 // Пока плашка видна, её высота лежит в переменной --cookie-h на <html>: плавающее видео (video-widget.js)
 // поднимается над плашкой и не прячется под ней.
+import { getLang, ui } from '../i18n';
+const t = ui[getLang(Astro.url)];
 ---
-<div class="cookie" id="cookie" role="region" aria-label="Уведомление о файлах cookie" hidden>
-  <p>Мы используем файлы cookie для анализа посещаемости сайта. Подробнее: <a href="/policy">Политика конфиденциальности</a>.</p>
-  <button type="button" data-cookie-ok>Понятно</button>
+<div class="cookie" id="cookie" role="region" aria-label={t.cookieRegion} hidden>
+  <p>{t.cookieText} <a href="/policy">{t.cookiePolicy}</a>.</p>
+  <button type="button" data-cookie-ok>{t.cookieOk}</button>
 </div>
 
 <script>

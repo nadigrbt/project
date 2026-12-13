@@ -16,6 +16,7 @@ import CookieBanner from '../components/CookieBanner.astro';
 import { site } from '../data/site';
 import { img } from '../data/images';
 import { clinicLd, SITE_URL, CLINIC_ID } from '../data/schema';
+import { getLang, alternates } from '../i18n';
 
 interface Props {
   /** До 70 знаков: «Услуга в Мурманске — клиника A&J». Без цен. */
@@ -37,9 +38,22 @@ interface Props {
 
 const { title, description, ogTitle = title, ogDescription = description, ogImage, ogImageAlt, ogType = 'website', noindex = false, jsonLd } = Astro.props;
 const extraLd = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
-const canonical = new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/'), Astro.site).href;
+// Язык и пара страниц на другом языке (английская версия — /en/…, см. src/i18n/index.ts)
+const lang = getLang(Astro.url);
+const alt = alternates(Astro.url);
+const selfPath = lang === 'en' ? (alt.en ?? alt.ru) : alt.ru;
+const canonical = new URL(selfPath, Astro.site).href;
+// hreflang — только если у страницы есть обе версии (ссылки должны быть взаимными)
+const hreflang = alt.en
+  ? [
+      { lang: 'ru', href: new URL(alt.ru, Astro.site).href },
+      { lang: 'en', href: new URL(alt.en, Astro.site).href },
+      { lang: 'x-default', href: new URL(alt.ru, Astro.site).href },
+    ]
+  : [];
+const en = lang === 'en';
 const og = ogImage ?? new URL(img('og'), Astro.site).href;
-const isHome = Astro.url.pathname === '/' || /\/index(\.html)?$/.test(Astro.url.pathname);
+const isHome = alt.slug === '';
 const robots = noindex || import.meta.env.PUBLIC_NOINDEX === '1' ? 'noindex, nofollow' : 'index, follow, max-image-preview:large';
 
 // GT Eesti Pro (платный шрифт с Тильды) подключаем, только если файлы лежат в public/fonts
@@ -53,16 +67,16 @@ const websiteLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   '@id': `${SITE_URL}/#website`,
-  name: 'Клиника A&J',
-  alternateName: 'Клиника эстетической косметологии A&J',
-  url: `${SITE_URL}/`,
-  inLanguage: 'ru',
+  name: en ? 'A&J Clinic' : 'Клиника A&J',
+  alternateName: en ? 'A&J Aesthetic Cosmetology Clinic' : 'Клиника эстетической косметологии A&J',
+  url: en ? `${SITE_URL}/en/` : `${SITE_URL}/`,
+  inLanguage: lang,
   publisher: { '@id': CLINIC_ID },
 };
 const ld = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
 ---
 <!doctype html>
-<html lang="ru" data-page-noindex={noindex ? '' : undefined}>
+<html lang={lang} data-page-noindex={noindex ? '' : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -72,6 +86,7 @@ const ld = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {hreflang.map((h) => <link rel="alternate" hreflang={h.lang} href={h.href} />)}
     <meta name="theme-color" content="#F1EAE0" />
 
     {/* Шрифты первого экрана: заголовки (Jost 200) и текст (Commissioner 300) — грузим сразу */}
@@ -88,15 +103,16 @@ const ld = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
     )}
 
     <meta property="og:type" content={ogType} />
-    <meta property="og:site_name" content="Клиника A&J" />
-    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:site_name" content={en ? 'A&J Clinic' : 'Клиника A&J'} />
+    <meta property="og:locale" content={en ? 'en_US' : 'ru_RU'} />
+    {alt.en && <meta property="og:locale:alternate" content={en ? 'ru_RU' : 'en_US'} />}
     <meta property="og:url" content={canonical} />
     <meta property="og:title" content={ogTitle} />
     <meta property="og:description" content={ogDescription} />
     <meta property="og:image" content={og} />
     {!ogImage && <meta property="og:image:width" content="1200" />}
     {!ogImage && <meta property="og:image:height" content="985" />}
-    <meta property="og:image:alt" content={ogImageAlt ?? (ogImage ? ogTitle : 'Логотип клиники эстетической косметологии A&J')} />
+    <meta property="og:image:alt" content={ogImageAlt ?? (ogImage ? ogTitle : (en ? 'A&J aesthetic cosmetology clinic logo' : 'Логотип клиники эстетической косметологии A&J'))} />
     <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
@@ -119,7 +135,7 @@ const ld = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
     <CookieBanner />
 
     <!-- Версия для слабовидящих: кнопка с глазом в шапке, панель и настройки — public/a11y.js -->
-    <script is:inline src="/a11y.js?v=3" defer></script>
+    <script is:inline src="/a11y.js?v=4" defer></script>
 
     <!-- Яндекс.Метрика (с задержкой 2 с, как было на Тильде) -->
     <script is:inline define:vars={{ id: site.metrikaId }}>

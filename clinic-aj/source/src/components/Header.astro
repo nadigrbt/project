@@ -2,23 +2,32 @@
 import { mainNav, site } from '../data/site';
 import { img } from '../data/images';
 import SiteSearch from './SiteSearch.astro';
+import LangSwitch from './LangSwitch.astro';
+import { getLang, localize, ui } from '../i18n';
 
 // search — лупа в шапке с выезжающей строкой поиска. Одобрено владельцем 19.11, стоит
 // на всех страницах, включая главную (там ещё и большая строка перед «Нашими услугами»).
 interface Props { search?: boolean }
-const { search = true } = Astro.props;
+const lang = getLang(Astro.url);
+const t = ui[lang];
+// Поиск по сайту ищет только по русским страницам — на английских страницах лупу не показываем
+const { search: searchProp = true } = Astro.props;
+const search = searchProp && lang === 'ru';
+const nav = lang === 'en' ? ui.en.nav.map((l) => ({ ...l, href: localize(l.href, 'en') })) : mainNav;
+const homeHref = lang === 'en' ? '/en/' : '/';
 ---
 <header class:list={['header container', search && 'header--search']}>
-  <a class="header__logo" href="/" aria-label="A&J — на главную">
-    <img src={img('logo')} alt="A&J — медицина, косметология" width="172" height="64" />
+  <a class="header__logo" href={homeHref} aria-label={t.home}>
+    <img src={img('logo')} alt={t.logoAlt} width="172" height="64" />
   </a>
 
-  <nav class="header__nav" aria-label="Основное меню">
-    {mainNav.map((l) => <a href={l.href}>{l.label}</a>)}
-    <a class="header__cta" href="/#contact">Записаться</a>
+  <nav class="header__nav" aria-label={t.mainMenu}>
+    {nav.map((l) => <a href={l.href}>{l.label}</a>)}
+    <a class="header__cta" href={localize('/#contact', lang)}>{t.book}</a>
   </nav>
 
   <a class="header__phone" href={site.phone.href}>{site.phone.display}</a>
+  <LangSwitch class="header__lang" />
 
   {search && (
     <button class="header__search-btn" type="button" aria-label="Поиск по сайту" title="Поиск по сайту" aria-expanded="false" aria-controls="hsearch" data-hsearch-open>
@@ -27,12 +36,12 @@ const { search = true } = Astro.props;
   )}
 
   <!-- Версия для слабовидящих: та же кнопка возвращает обычную версию (public/a11y.js, a11y.css) -->
-  <button class="a11y-btn" type="button" data-a11y-toggle aria-label="Версия для слабовидящих" title="Версия для слабовидящих">
+  <button class="a11y-btn" type="button" data-a11y-toggle aria-label={t.a11y} title={t.a11y}>
     <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12S5.5 4.5 12 4.5 22.5 12 22.5 12 18.5 19.5 12 19.5 1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3.2"/></svg>
-    <span class="a11y-btn__text">Для слабовидящих</span>
+    <span class="a11y-btn__text">{t.a11yShort}</span>
   </button>
 
-  <button class="header__burger" type="button" aria-label="Открыть меню" aria-controls="mobile-menu" aria-expanded="false" data-menu-open>
+  <button class="header__burger" type="button" aria-label={t.openMenu} aria-controls="mobile-menu" aria-expanded="false" data-menu-open>
     <span></span><span></span><span></span>
   </button>
 
@@ -116,6 +125,9 @@ const { search = true } = Astro.props;
     white-space: nowrap;
   }
 
+  /* Переключатель RU / EN: на компьютере в шапке, на телефоне — в мобильном меню */
+  .header :global(.header__lang) { margin-right: 20px; }
+
   .header__burger {
     display: none;
     position: relative;
@@ -195,16 +207,28 @@ const { search = true } = Astro.props;
     .hsearch__bar, .hsearch__backdrop { animation: none; }
   }
 
+  /* С переключателем RU / EN (13.12) меню чуть плотнее, чтобы «О клинике» не переносилось */
+  @media (min-width: 1200px) {
+    .header__nav { gap: 34px; margin-left: 72px; }
+    .header--search .header__nav { margin-left: 56px; }
+    .header__phone { margin-right: 22px; }
+    .header :global(.header__lang) { margin-right: 14px; }
+  }
   @media (max-width: 1199px) {
     .header__search-btn { margin-left: 28px; margin-right: 0; }
     .header__search-btn + :global(.a11y-btn) { margin-left: 8px; }
     .header__nav,
     .header--search .header__nav { margin-left: auto; gap: 40px; }
     .header__phone { display: none; }
+    .header__nav,
+    .header--search .header__nav { gap: 28px; }
+    .header :global(.header__lang) { margin-left: 24px; margin-right: 0; }
+    .header__search-btn { margin-left: 16px; }
   }
   @media (max-width: 959px) {
     .header__nav { display: none; }
     .header__burger { display: block; }
+    .header :global(.header__lang) { display: none; }
     .header__search-btn { margin-left: auto; }
     .hsearch__bar { padding: 10px 0; }
     .hsearch__inner { gap: 8px; }

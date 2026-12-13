@@ -43,6 +43,13 @@ const linkUnready = (text) =>
 for (const name of readdirSync(tmp)) {
   if (name.endsWith('.html')) writeFileSync(join(tmp, name), linkUnready(readFileSync(join(tmp, name), 'utf8')));
 }
+// Английские страницы (/en/, 13.12) — то же самое
+const enDir = join(tmp, 'en');
+try {
+  for (const name of readdirSync(enDir)) {
+    if (name.endsWith('.html')) writeFileSync(join(enDir, name), linkUnready(readFileSync(join(enDir, name), 'utf8')));
+  }
+} catch {}
 
 // api/ (PHP) на GitHub Pages не работает — не копируем
 rmSync(join(tmp, 'api'), { recursive: true, force: true });
