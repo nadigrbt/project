@@ -49,7 +49,7 @@ const SECTION_BY_SLUG = [
   [/^(vrachi)$/, 'Специалисты клиники'],
   [/^(education)$/, 'Учебный центр'],
   [/^(sale)$/, 'Акции'],
-  [/^(instructions)$/, 'Пациентам'],
+  [/^(instructions|medicinskiy-turizm)$/, 'Пациентам'],
 ];
 
 export default function searchIndex() {
