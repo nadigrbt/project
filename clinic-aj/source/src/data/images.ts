@@ -151,6 +151,18 @@ export const images = {
   clinicMirrors:    { file: 'clinic-mirrors.webp' },
   clinicHall:       { file: 'clinic-hall.webp' },
   clinicTerminal:   { file: 'clinic-logo-terminal.webp' },
+  // Фото филиала на Кольском проспекте, 97/3 (от владельца 13.12, обрезаны под 9:16, 640×1138)
+  kolskyReception:  { file: 'clinic-kolsky-reception.webp' },
+  kolskyHall:       { file: 'clinic-kolsky-hall.webp' },
+  kolskyArmchair:   { file: 'clinic-kolsky-armchair.webp' },
+  kolskyLounge:     { file: 'clinic-kolsky-lounge.webp' },
+  kolskyShowcase:   { file: 'clinic-kolsky-showcase.webp' },
+  kolskyCosmetics:  { file: 'clinic-kolsky-cosmetics.webp' },
+  kolskyMirror:     { file: 'clinic-kolsky-mirror.webp' },
+  kolskyMirrorWide: { file: 'clinic-kolsky-mirror-wide.webp' },
+  kolskyPodology:   { file: 'clinic-kolsky-podology.webp' },
+  kolskyPosters:    { file: 'clinic-kolsky-posters.webp' },
+  kolskyCabinet:    { file: 'clinic-kolsky-cabinet.webp' },
 } satisfies Record<string, SiteImage>;
 
 export type ImageKey = keyof typeof images;
