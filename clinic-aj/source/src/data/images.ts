@@ -155,7 +155,6 @@ export const images = {
   kolskyReception:  { file: 'clinic-kolsky-reception.webp' },
   kolskyHall:       { file: 'clinic-kolsky-hall.webp' },
   kolskyArmchair:   { file: 'clinic-kolsky-armchair.webp' },
-  kolskyLounge:     { file: 'clinic-kolsky-lounge.webp' },
   kolskyShowcase:   { file: 'clinic-kolsky-showcase.webp' },
   kolskyCosmetics:  { file: 'clinic-kolsky-cosmetics.webp' },
   kolskyMirror:     { file: 'clinic-kolsky-mirror.webp' },
