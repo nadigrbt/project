@@ -3,31 +3,61 @@ import { img, type ImageKey } from '../data/images';
 import { getLang } from '../i18n';
 const en = getLang(Astro.url) === 'en';
 
-// Фото филиала на Карла Либкнехта, 28 — показываются как «сторис».
-// Чтобы добавить фото: положите webp в public/images, впишите его в images.ts и сюда.
-const photos: { key: ImageKey; alt: string }[] = [
-  { key: 'clinicLounge', alt: en ? 'Waiting area with mirrors' : 'Зона ожидания с зеркалами' },
-  { key: 'clinicLogo', alt: en ? 'A&J logo and flowers at the reception' : 'Логотип A&J и цветы на ресепшене' },
-  { key: 'clinicVolnewmer', alt: en ? 'Volnewmer device in the treatment room' : 'Аппарат Volnewmer в кабинете' },
-  { key: 'clinicWashbasins', alt: en ? 'Washbasins and lighting' : 'Раковины и подсветка' },
-  { key: 'clinicTeam', alt: en ? 'Administrators at the reception' : 'Администраторы на ресепшене' },
-  { key: 'clinicBalloons', alt: en ? 'Celebration at A&J clinic' : 'Праздник в клинике A&J' },
-  { key: 'clinicHall', alt: en ? 'Clinic hall' : 'Холл клиники' },
-  { key: 'clinicTerminal', alt: en ? 'Reception with the A&J logo' : 'Ресепшен с логотипом A&J' },
+// Фото филиалов — показываются как «сторис», с переключателем филиалов (13.12).
+// Первым всегда открыт филиал на Карла Либкнехта, 28.
+// Чтобы добавить фото: положите webp 640×1138 в public/images, впишите его в images.ts и сюда.
+type Photo = { key: ImageKey; alt: string };
+const branches: { id: string; tab: string; photos: Photo[] }[] = [
+  {
+    id: 'libknekhta',
+    tab: en ? '28 Karla Libknekhta St' : 'Карла Либкнехта, 28',
+    photos: [
+      { key: 'clinicLounge', alt: en ? 'Waiting area with mirrors' : 'Зона ожидания с зеркалами' },
+      { key: 'clinicLogo', alt: en ? 'A&J logo and flowers at the reception' : 'Логотип A&J и цветы на ресепшене' },
+      { key: 'clinicVolnewmer', alt: en ? 'Volnewmer device in the treatment room' : 'Аппарат Volnewmer в кабинете' },
+      { key: 'clinicWashbasins', alt: en ? 'Washbasins and lighting' : 'Раковины и подсветка' },
+      { key: 'clinicTeam', alt: en ? 'Administrators at the reception' : 'Администраторы на ресепшене' },
+      { key: 'clinicBalloons', alt: en ? 'Celebration at A&J clinic' : 'Праздник в клинике A&J' },
+      { key: 'clinicHall', alt: en ? 'Clinic hall' : 'Холл клиники' },
+      { key: 'clinicTerminal', alt: en ? 'Reception with the A&J logo' : 'Ресепшен с логотипом A&J' },
+    ],
+  },
+  {
+    id: 'kolsky',
+    tab: en ? '97/3 Kolsky Ave' : 'Кольский, 97/3',
+    photos: [
+      { key: 'kolskyReception', alt: en ? 'Reception with a wall clock' : 'Ресепшен с настенными часами' },
+      { key: 'kolskyHall', alt: en ? 'Hall and reception' : 'Холл и ресепшен' },
+      { key: 'kolskyArmchair', alt: en ? 'Armchair and table in the waiting area' : 'Кресло и столик в зоне ожидания' },
+      { key: 'kolskyLounge', alt: en ? 'Lemon water for guests' : 'Вода с лимоном для гостей' },
+      { key: 'kolskyShowcase', alt: en ? 'Showcase with skincare products' : 'Витрина с косметикой' },
+      { key: 'kolskyCosmetics', alt: en ? 'Skincare products on the shelves' : 'Косметика на полках' },
+      { key: 'kolskyMirror', alt: en ? 'Mirrored doors and showcase' : 'Зеркальные двери и витрина' },
+      { key: 'kolskyMirrorWide', alt: en ? 'Hall with mirrored doors' : 'Холл с зеркальными дверями' },
+      { key: 'kolskyPodology', alt: en ? 'Podology room' : 'Кабинет подологии' },
+      { key: 'kolskyPosters', alt: en ? 'Podology room: foot anatomy posters' : 'Кабинет подологии: плакаты об анатомии стопы' },
+      { key: 'kolskyCabinet', alt: en ? 'Specialist at work' : 'Специалист за работой' },
+    ],
+  },
 ];
 const t = en
-  ? { title: 'A clinic you want to come back&nbsp;to', caption: 'Photos of the branch at&nbsp;28&nbsp;Karla Libknekhta&nbsp;St', prev: 'Previous photo', next: 'Next photo', role: 'carousel', region: 'Clinic photos, swipe left and right' }
-  : { title: 'Клиника, в&nbsp;которую хочется возвращаться', caption: 'Фотографии филиала на&nbsp;ул.&nbsp;Карла Либкнехта,&nbsp;28', prev: 'Предыдущее фото', next: 'Следующее фото', role: 'карусель', region: 'Фото клиники, листайте влево и вправо' };
+  ? { title: 'A clinic you want to come back&nbsp;to', tabs: 'Clinic branches', prev: 'Previous photo', next: 'Next photo', role: 'carousel', region: 'Clinic photos, swipe left and right' }
+  : { title: 'Клиника, в&nbsp;которую хочется возвращаться', tabs: 'Филиалы клиники', prev: 'Предыдущее фото', next: 'Следующее фото', role: 'карусель', region: 'Фото клиники, листайте влево и вправо' };
 ---
 <section class="stories" id="gallery" aria-labelledby="stories-title">
   <div class="container">
     <div class="stories__head">
       <div>
         <h2 class="stories__title" id="stories-title" set:html={t.title} />
-        <p class="stories__caption">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-          <Fragment set:html={t.caption} />
-        </p>
+        <div class="stories__tabs" role="tablist" aria-label={t.tabs}>
+          {branches.map((b, i) => (
+            <button class="stories__tab" type="button" role="tab" id={`st-tab-${b.id}`} aria-controls={`st-panel-${b.id}`}
+              aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+              {b.tab}
+            </button>
+          ))}
+        </div>
       </div>
       <div class="stories__nav">
         <button class="stories__btn" type="button" data-prev aria-label={t.prev}>
@@ -38,34 +68,51 @@ const t = en
         </button>
       </div>
     </div>
+  </div>
 
-    <div class="stories__progress" aria-hidden="true">
-      {photos.map(() => <span class="stories__seg"><span class="stories__fill"></span></span>)}
+  {branches.map((b, i) => (
+    <div class="stories__panel" role="tabpanel" id={`st-panel-${b.id}`} aria-labelledby={`st-tab-${b.id}`} hidden={i !== 0} data-panel>
+      <div class="container">
+        <div class="stories__progress" aria-hidden="true">
+          {b.photos.map(() => <span class="stories__seg"><span class="stories__fill"></span></span>)}
+        </div>
+      </div>
+
+      <div class="stories__viewport" tabindex="0" role="region" aria-roledescription={t.role} aria-label={`${t.region}: ${b.tab}`} data-viewport>
+        <ul class="stories__track" data-track>
+          {b.photos.map((p, j) => (
+            <li class="story" data-index={j}>
+              <img src={img(p.key)} alt={p.alt} width="640" height="1138" loading="lazy" draggable="false" />
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
-  </div>
-
-  <div class="stories__viewport" tabindex="0" role="region" aria-roledescription={t.role} aria-label={t.region} data-viewport>
-    <ul class="stories__track" data-track>
-      {photos.map((p, i) => (
-        <li class="story" data-index={i}>
-          <img src={img(p.key)} alt={p.alt} width="640" height="1138" loading="lazy" draggable="false" />
-        </li>
-      ))}
-    </ul>
-  </div>
+  ))}
 </section>
 
 <script>
   const AUTOPLAY_MS = 3500;   // как часто листается сама
   const RESUME_MS = 6000;     // через сколько продолжить после касания
 
-  document.querySelectorAll<HTMLElement>('.stories').forEach((root) => {
-    const viewport = root.querySelector<HTMLElement>('[data-viewport]')!;
-    const track = root.querySelector<HTMLElement>('[data-track]')!;
-    const segs = Array.from(root.querySelectorAll<HTMLElement>('.stories__seg'));
+  type Carousel = { activate: () => void; deactivate: () => void; tick: () => void; step: (dir: number) => void; pause: () => void };
+
+  // Одна лента фото (один филиал). Копии для бесконечной ленты создаются
+  // при первом показе, чтобы фото скрытого филиала не грузились заранее.
+  function makeCarousel(root: HTMLElement, panel: HTMLElement): Carousel | null {
+    const viewport = panel.querySelector<HTMLElement>('[data-viewport]')!;
+    const track = panel.querySelector<HTMLElement>('[data-track]')!;
+    const segs = Array.from(panel.querySelectorAll<HTMLElement>('.stories__seg'));
     const originals = Array.from(track.children) as HTMLElement[];
     const n = originals.length;
-    if (!n) return;
+    if (!n) return null;
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let ready = false;
+    let active = false;
+    let step = 0;      // ширина карточки + отступ
+    let setWidth = 0;  // ширина одного полного набора
+    let current = -1;
 
     // Бесконечная лента: копии слева и справа, показываем среднюю.
     const makeClones = () => originals.map((li) => {
@@ -74,13 +121,6 @@ const t = en
       c.querySelector('img')?.setAttribute('loading', 'eager');
       return c;
     });
-    track.prepend(...makeClones());
-    track.append(...makeClones());
-
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let step = 0;      // ширина карточки + отступ
-    let setWidth = 0;  // ширина одного полного набора
-    let current = -1;
 
     const measure = () => {
       const a = track.children[0] as HTMLElement;
@@ -119,22 +159,10 @@ const t = en
       scrollTimer = window.setTimeout(() => { recenter(); updateProgress(); }, 120);
     }, { passive: true });
 
-    // Автопрокрутка
-    let timer = 0;
     let pausedUntil = 0;
     const next = (dir = 1) => viewport.scrollBy({ left: step * dir, behavior: reduceMotion ? 'auto' : 'smooth' });
-    const tick = () => {
-      if (Date.now() >= pausedUntil && !document.hidden && !dragging) next(1);
-    };
-    const start = () => {
-      window.clearInterval(timer);
-      if (!reduceMotion) timer = window.setInterval(tick, AUTOPLAY_MS);
-      root.classList.toggle('is-static', reduceMotion);
-    };
     const pause = () => { pausedUntil = Date.now() + RESUME_MS; root.classList.add('is-paused'); window.setTimeout(() => { if (Date.now() >= pausedUntil) root.classList.remove('is-paused'); }, RESUME_MS + 50); };
 
-    root.querySelector('[data-prev]')!.addEventListener('click', () => { pause(); next(-1); });
-    root.querySelector('[data-next]')!.addEventListener('click', () => { pause(); next(1); });
     viewport.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowRight') { e.preventDefault(); pause(); next(1); }
       if (e.key === 'ArrowLeft') { e.preventDefault(); pause(); next(-1); }
@@ -170,17 +198,80 @@ const t = en
     viewport.addEventListener('pointercancel', endDrag);
     viewport.addEventListener('click', (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true);
 
-    const init = () => { measure(); jumpTo(setWidth); current = -1; updateProgress(); };
     window.addEventListener('resize', () => {
+      if (!active) return;
       const idx = current < 0 ? 0 : current;
       measure(); jumpTo(setWidth + idx * step);
     });
 
+    return {
+      // Показ филиала: лента с первого фото
+      activate() {
+        active = true;
+        if (!ready) {
+          track.prepend(...makeClones());
+          track.append(...makeClones());
+          ready = true;
+        }
+        measure(); jumpTo(setWidth); current = -1; updateProgress();
+      },
+      deactivate() { active = false; },
+      // автопрокрутка: пропускаем, пока пользователь листает сам
+      tick() { if (Date.now() >= pausedUntil && !document.hidden && !dragging) next(1); },
+      // кнопки ← → двигают ленту сразу
+      step: (dir: number) => next(dir),
+      pause,
+    };
+  }
+
+  document.querySelectorAll<HTMLElement>('.stories').forEach((root) => {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-panel]'));
+    const carousels = panels.map((p) => makeCarousel(root, p));
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let currentTab = 0;
+    let visible = false;
+    let timer = 0;
+
+    const start = () => {
+      window.clearInterval(timer);
+      if (!reduceMotion) timer = window.setInterval(() => carousels[currentTab]?.tick(), AUTOPLAY_MS);
+      root.classList.toggle('is-static', reduceMotion);
+    };
+
+    const select = (i: number, focus = false) => {
+      tabs.forEach((t, k) => {
+        const on = k === i;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        panels[k].hidden = !on;
+        if (!on) carousels[k]?.deactivate();
+      });
+      currentTab = i;
+      carousels[i]?.activate();
+      if (focus) tabs[i].focus();
+      if (visible) start();
+    };
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => { if (i !== currentTab) select(i); });
+      tab.addEventListener('keydown', (e) => {
+        const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!d) return;
+        e.preventDefault();
+        select((currentTab + d + tabs.length) % tabs.length, true);
+      });
+    });
+
+    root.querySelector('[data-prev]')!.addEventListener('click', () => { const c = carousels[currentTab]; c?.pause(); c?.step(-1); });
+    root.querySelector('[data-next]')!.addEventListener('click', () => { const c = carousels[currentTab]; c?.pause(); c?.step(1); });
+
     // Листаем только когда блок на экране
     const io = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) start(); else window.clearInterval(timer);
+      visible = entry.isIntersecting;
+      if (visible) start(); else window.clearInterval(timer);
     }, { threshold: 0.3 });
-    init();
+    select(0);
     io.observe(root);
   });
 </script>
@@ -202,15 +293,29 @@ const t = en
     font-size: clamp(34px, 4vw, 52px);
     line-height: 1.08;
   }
-  .stories__caption {
+  /* Переключатель филиалов (как в «Отзывах») */
+  .stories__tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+  .stories__tab {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    margin-top: 16px;
-    font-size: 16px;
-    color: var(--muted);
+    height: 44px;
+    padding: 0 20px;
+    border: 1px solid var(--ink);
+    border-radius: 30px;
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: var(--fs-small);
+    font-weight: var(--w-regular);
+    cursor: pointer;
+    transition: background-color .2s, color .2s;
   }
-  .stories__caption svg { color: var(--wine); flex: none; }
+  .stories__tab svg { flex: none; color: var(--wine); }
+  .stories__tab:hover { background: var(--ivory); }
+  .stories__tab[aria-selected='true'] { background: var(--ink); color: var(--white); }
+  .stories__tab[aria-selected='true'] svg { color: currentColor; }
+  .stories__tab:focus-visible { outline: 2px solid var(--wine); outline-offset: 3px; }
 
   .stories__nav { display: flex; gap: 10px; }
   .stories__btn {
@@ -300,6 +405,10 @@ const t = en
     .stories { padding: 64px 0 72px; }
     .stories__nav { display: none; }
     .stories__progress { margin-top: 24px; }
+    /* на телефоне оба филиала в одну строку: без значка, поуже */
+    .stories__tabs { gap: 8px; }
+    .stories__tab { padding: 0 12px; }
+    .stories__tab svg { display: none; }
     .story { width: 62vw; max-width: 300px; }
   }
   @media (prefers-reduced-motion: reduce) {
