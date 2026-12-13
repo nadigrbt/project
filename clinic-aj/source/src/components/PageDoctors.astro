@@ -1,0 +1,42 @@
+---
+// Блок «Специалисты» на страницах процедур и направлений (13.12, просьба владельца).
+// Показывает врачей, у которых адрес текущей страницы есть в `services` (data/doctors.ts):
+// чтобы врач появился на странице процедуры, достаточно добавить её в его `services`.
+// Подключён в Directions.astro, поэтому стоит перед «Другими направлениями» на всех страницах с этим блоком.
+import DoctorCard from './DoctorCard.astro';
+import { doctors } from '../data/doctors';
+import { directions } from '../data/directions';
+
+interface Props { path?: string }
+const norm = (p: string) => p.replace(/\.html$/, '').replace(/\/+$/, '').replace(/^.*\/(?=[^/]+$)/, '/') || '/';
+const here = norm(Astro.props.path ?? Astro.url.pathname);
+// На /education руководитель уже назван в «Сведениях», отдельный блок не нужен
+const SKIP = ['/education'];
+const isDirection = directions.some((d) => norm(d.href) === here);
+const list = SKIP.includes(here) ? [] : doctors.filter((d) => d.services?.some((s) => norm(s.href.split('#')[0]) === here));
+---
+{list.length > 0 && (
+  <section class="container pd" aria-labelledby="pd-title">
+    <p class="pd__eyebrow">Специалисты</p>
+    <h2 class="pd__title" id="pd-title">{isDirection ? 'Специалисты направления' : 'Кто проводит процедуру'}</h2>
+    <ul class="pd__grid">
+      {list.map((d) => <DoctorCard doctor={d} headingLevel="h3" />)}
+    </ul>
+    <p class="pd__all"><a href="/vrachi">Все специалисты клиники →</a></p>
+  </section>
+)}
+
+<style>
+  .pd { padding-top: 88px; padding-bottom: 88px; }
+  .pd__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 260px)); gap: 40px 32px; margin: 40px 0 0; padding: 0; }
+  .pd__eyebrow { display: flex; align-items: center; gap: 14px; font-family: var(--font); font-size: var(--fs-small); font-weight: var(--w-regular); letter-spacing: 2px; text-transform: uppercase; color: var(--wine); }
+  .pd__eyebrow::before { content: ''; width: 40px; height: 1px; background: currentColor; }
+  .pd__title { margin-top: 20px; font-size: var(--fs-h2); line-height: 1.15; font-weight: var(--w-thin); }
+  .pd__all { margin-top: 32px; font-family: var(--font); }
+  .pd__all a { color: var(--wine); text-decoration: underline; text-underline-offset: 4px; }
+  .pd__all a:hover { color: var(--graphite); }
+  @media (max-width: 959px) {
+    .pd { padding-top: 60px; padding-bottom: 60px; }
+    .pd__grid { grid-template-columns: 1fr 1fr; gap: 32px 16px; }
+  }
+</style>
