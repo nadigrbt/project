@@ -62,6 +62,7 @@ export const keywords = {
   'vrach-smykova-valeriya': ['главный врач', 'дерматолог'],
   'vrach-bordzilovskaya-elvira': ['дерматолог'],
   'vrach-sokolec-yuliya': ['руководитель учебного центра'],
+  'vrach-rashitova-anna': ['Богатырева', 'Богатырева Анна'],
   license: ['лицензия', 'медицинская лицензия'],
   policy: ['политика конфиденциальности', 'персональные данные', 'cookie'],
   agreement: ['согласие на обработку персональных данных'],
