@@ -90,6 +90,7 @@ export const images = {
   doctorBorovkova:  { file: 'doctor-borovkova.webp' },
   doctorSmykova:    { file: 'doctor-smykova.webp' },
   doctorAgaeva:     { file: 'doctor-agaeva.webp' },
+  doctorRashitova:  { file: 'doctor-rashitova.webp' }, // от владельца 14.12
   doctorSokolec:    { file: 'doctor-sokolec.webp' }, // от владельца 13.12
   doctorKogut:      { file: 'doctor-kogut.webp' },
   doctorMatveeva:   { file: 'doctor-matveeva.webp' },
