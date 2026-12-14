@@ -81,6 +81,7 @@ export function doctorLd(d: Doctor, photoUrl?: string) {
     ...(isPhysician && /дерматолог/i.test(d.specialties.join(' ')) ? { medicalSpecialty: 'Dermatologic' } : {}),
     '@id': `${url}#doctor`,
     name: d.name,
+    ...(d.alternateName?.length ? { alternateName: d.alternateName } : {}),
     url,
     ...(photoUrl ? { image: abs(photoUrl) } : {}),
     jobTitle: d.position ?? (d.specialties[0] || undefined),

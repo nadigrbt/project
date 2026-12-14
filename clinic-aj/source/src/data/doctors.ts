@@ -10,8 +10,10 @@
 export interface Doctor {
   /** Адрес страницы: /vrach-<slug> (латиницей: фамилия-имя) */
   slug: string;
-  /** ФИО полностью, как на ПроДокторов */
+  /** ФИО полностью, как на ПроДокторов; прежняя фамилия — в скобках: «Боровкова (Чернова) Юлия Витальевна» */
   name: string;
+  /** Другие варианты ФИО для разметки schema.org (alternateName): прежняя фамилия, без скобок */
+  alternateName?: string[];
   /** Специальности, как на ПроДокторов: «Косметолог», «Дерматолог» … */
   specialties: string[];
   /** Должность в клинике: «Главный врач» */
@@ -57,14 +59,42 @@ const procedures = [
   { href: '/injections', label: 'Инъекционная косметология' },
 ];
 
+// Процедуры медсестёр в косметологии Соколец и Рашитовой — от владельца 13–14.12 (все страницы процедур, кроме Emsella и прокола ушей)
+const nurseProcedures = [
+    { href: '/estetica', label: 'Эстетическая косметология' },
+    { href: '/injections', label: 'Инъекционная косметология' },
+    { href: '/lazer', label: 'Лазерная эпиляция' },
+    { href: '/mediostar', label: 'Лазер MeDioStar' },
+    { href: '/lazer_aleksandrit', label: 'Александритовый лазер IXTRON' },
+    { href: '/lumecca', label: 'Фотоомоложение Lumecca' },
+    { href: '/heleo4', label: 'LED-терапия Heleo4' },
+    { href: '/micro', label: 'Микротоковая терапия' },
+    { href: '/lpg', label: 'LPG-массаж' },
+    { href: '/smas', label: 'SMAS-лифтинг Liftera' },
+    { href: '/clean', label: 'Чистка лица и HydraFacial' },
+    { href: '/estetica#peel', label: 'Пилинги' },
+    { href: '/intim-piling', label: 'Интимный пилинг' },
+    { href: '/massage', label: 'Массаж лица и тела' },
+    { href: '/plazma', label: 'Плазмолифтинг' },
+    { href: '/ozonoterapiya', label: 'Озонотерапия' },
+    { href: '/mezoterapiya', label: 'Мезотерапия' },
+    { href: '/biorevitalization', label: 'Биоревитализация' },
+    { href: '/hand-biorevitalization', label: 'Биоревитализация рук' },
+    { href: '/pedikur', label: 'Подология и педикюр' },
+    { href: '/orto', label: 'Ортопедические стельки' },
+    { href: '/permanent', label: 'Перманентный макияж' },
+];
+
 export const doctors: Doctor[] = [
   // Анна Рашитова и Юлия Соколец — первыми по просьбе владельца 28.10; на ПроДокторов и на Диске их нет, данные — от владельца 13–14.12.
   // Рашитова (14.12): фото и документы от владельца (диплом ММК 2017, переподготовка «Сестринское дело в косметологии» 2017,
-  // сертификат специалиста 2017). Документы выданы на прежнюю фамилию — на сайте её не пишем; отчество — по документам.
-  // Стаж не указан (от 2017 — меньше MIN_EXPERIENCE_YEARS). Процедуры — ждём список от владельца.
+  // сертификат специалиста 2017). Документы выданы на прежнюю фамилию Богатырева; отчество подтверждено владельцем 14.12.
+  // Стаж не указан (от 2017 — меньше MIN_EXPERIENCE_YEARS). Процедуры — как у Соколец (владелец 14.12).
   {
     slug: 'rashitova-anna',
-    name: 'Рашитова Анна Леонидовна',
+    // Прежняя фамилия — Богатырева: по ней пациенты ищут, поэтому показываем в скобках (владелец 14.12)
+    name: 'Рашитова (Богатырева) Анна Леонидовна',
+    alternateName: ['Богатырева Анна Леонидовна', 'Рашитова Анна Леонидовна'],
     group: 'nurse',
     specialties: [NURSE],
     photo: 'doctorRashitova',
@@ -73,6 +103,7 @@ export const doctors: Doctor[] = [
       { title: `Профессиональная переподготовка «Сестринское дело в косметологии», ${MMK}, 288 ч`, year: '2017' },
       { title: 'Сертификат специалиста «Сестринское дело в косметологии»', year: '2017' },
     ],
+    services: nurseProcedures,
   },
   // Соколец (13.12): отчество и должность — из «Сведений об образовательной организации» (/education#svedeniya, EduInfo.astro);
   // фото и документы об образовании — от владельца 13.12 (PDF «СВИДЕТЕЛЬСТВО (6)»: дипломы ММК 2018, удостоверение 2020, сертификаты, аккредитация).
@@ -93,32 +124,7 @@ export const doctors: Doctor[] = [
       { title: 'Аккредитация специалиста по специальности «Сестринское дело»', year: '2018' },
       { title: 'Повышение квалификации «Сестринское дело в косметологии», ООО «Центр профессионального образования», Омск, 144 ч', year: '2020' },
     ],
-    // Процедуры — от владельца 13.12 (все из списка, кроме Emsella и прокола ушей)
-    services: [
-      { href: '/estetica', label: 'Эстетическая косметология' },
-      { href: '/injections', label: 'Инъекционная косметология' },
-      { href: '/lazer', label: 'Лазерная эпиляция' },
-      { href: '/mediostar', label: 'Лазер MeDioStar' },
-      { href: '/lazer_aleksandrit', label: 'Александритовый лазер IXTRON' },
-      { href: '/lumecca', label: 'Фотоомоложение Lumecca' },
-      { href: '/heleo4', label: 'LED-терапия Heleo4' },
-      { href: '/micro', label: 'Микротоковая терапия' },
-      { href: '/lpg', label: 'LPG-массаж' },
-      { href: '/smas', label: 'SMAS-лифтинг Liftera' },
-      { href: '/clean', label: 'Чистка лица и HydraFacial' },
-      { href: '/estetica#peel', label: 'Пилинги' },
-      { href: '/intim-piling', label: 'Интимный пилинг' },
-      { href: '/massage', label: 'Массаж лица и тела' },
-      { href: '/plazma', label: 'Плазмолифтинг' },
-      { href: '/ozonoterapiya', label: 'Озонотерапия' },
-      { href: '/mezoterapiya', label: 'Мезотерапия' },
-      { href: '/biorevitalization', label: 'Биоревитализация' },
-      { href: '/hand-biorevitalization', label: 'Биоревитализация рук' },
-      { href: '/pedikur', label: 'Подология и педикюр' },
-      { href: '/orto', label: 'Ортопедические стельки' },
-      { href: '/permanent', label: 'Перманентный макияж' },
-      { href: '/education', label: 'Учебный центр A&J: курсы' },
-    ],
+    services: [...nurseProcedures, { href: '/education', label: 'Учебный центр A&J: курсы' }],
   },
 
   // ── Врачи ──
