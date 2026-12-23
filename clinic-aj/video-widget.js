@@ -8,6 +8,9 @@
   var poster = s.getAttribute('data-poster-src');
   var label = s.getAttribute('data-label') || 'Видео о процедуре';
 
+  // data-silent — ролик без звуковой дорожки: в подписи не обещаем звук
+  var openLabel = (s.hasAttribute('data-silent') ? 'Открыть видео: ' : 'Открыть видео со звуком: ') + label;
+
   var css = document.createElement('style');
   css.textContent =
     '.vw{position:fixed;left:20px;bottom:calc(20px + var(--cookie-h,0px));z-index:40;width:132px;aspect-ratio:9/16;background:#262323;border-radius:14px;overflow:hidden;box-shadow:0 8px 28px rgba(38,35,35,.28);cursor:pointer;transition:width .25s,height .25s}' +
@@ -43,7 +46,7 @@
   }
   function shrink() {
     box.classList.remove('vw--open');
-    box.setAttribute('role', 'button'); box.setAttribute('aria-label', 'Открыть видео со звуком: ' + label);
+    box.setAttribute('role', 'button'); box.setAttribute('aria-label', openLabel);
     v.controls = false; v.muted = true; v.loop = true;
     var p = v.play(); if (p && p.catch) p.catch(function () {});
   }
@@ -54,7 +57,7 @@
   // С клавиатуры: Tab до окошка, Enter или пробел открывают видео со звуком
   box.tabIndex = 0;
   box.setAttribute('role', 'button');
-  box.setAttribute('aria-label', 'Открыть видео со звуком: ' + label);
+  box.setAttribute('aria-label', openLabel);
   box.addEventListener('keydown', function (e) {
     if (e.target !== box || box.classList.contains('vw--open')) return;
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
