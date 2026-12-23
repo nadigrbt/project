@@ -3,6 +3,7 @@
 // Дизайн по образцу /orto (стили — styles/inner.css). Пустые поля не показываем, факты — только с ПроДокторов или от владельца.
 // Для Яндекса: title/description с ФИО и специальностью, разметка schema.org (ProfilePage + Person, работает в клинике,
 // sameAs на ПроДокторов), хлебные крошки Главная → Врачи → ФИО. Пока нет специальности — noindex и не в sitemap.xml.
+// Блока «Услуги» на страницах специалистов нет (решение владельца 23.12); `services` в doctors.ts нужен блоку «Специалисты» на страницах процедур.
 // Ссылки на страницу: карточка на /vrachi, блок «Другие врачи» на страницах врачей, автор статьи в блоге.
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
@@ -109,16 +110,6 @@ const jsonLd = [
       </section>
     )}
 
-    {!!d.services?.length && (
-      <section class="container bio-block">
-        <p class="cs-eyebrow">Услуги</p>
-        <h2 class="cs-title">Услуги</h2>
-        <ul class="bio-zones dr-services">
-          {d.services.map((s) => <li><a href={s.href}>{s.label} →</a></li>)}
-        </ul>
-      </section>
-    )}
-
     {!!d.articles?.length && (
       <section class="container bio-block">
         <p class="cs-eyebrow">Блог</p>
@@ -197,9 +188,6 @@ const jsonLd = [
   }
   /* Прямоугольные фото врачей (решение владельца 19.11), без арки */
   .in-hero__arch.dr-photo { border-radius: 0; }
-  .dr-services li { padding: 0; }
-  .dr-services a { display: block; padding: 28px; font-family: var(--font); color: var(--wine); text-decoration: none; }
-  .dr-services a:hover { color: var(--graphite); }
   .dr-link { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
   .dr-link:hover { color: var(--wine); }
   .dr-med { padding-top: 88px; }
