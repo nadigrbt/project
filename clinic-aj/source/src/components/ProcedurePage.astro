@@ -44,6 +44,12 @@ interface Props {
   ctaSub: string;
   /** Видео в плавающем окошке слева внизу (public/video-widget.js), необязательно */
   video?: { src: string; poster: string; label: string };
+  /** Своё фото первого экрана (4:5, ключ в data/images.ts) вместо временной картинки, необязательно */
+  photo?: { key: string; alt: string };
+  /** Картинка для соцсетей (адрес от корня сайта), необязательно */
+  ogImage?: string;
+  /** Дополнительная разметка schema.org страницы (например, видео), необязательно */
+  extraLd?: Record<string, unknown>[];
 }
 
 const p = Astro.props;
@@ -60,9 +66,10 @@ const jsonLd = [
     url: abs(p.path),
     mainEntity: p.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
   },
+  ...(p.extraLd ?? []),
 ];
 ---
-<Base title={p.title} description={p.description} jsonLd={jsonLd}>
+<Base title={p.title} description={p.description} jsonLd={jsonLd} ogImage={p.ogImage && abs(p.ogImage)} ogImageAlt={p.ogImage && p.photo?.alt}>
   <section class="cs-hero">
     <Header />
 
@@ -85,10 +92,16 @@ const jsonLd = [
           </a>
         </div>
       </div>
-      <div class="in-hero__visual" aria-hidden="true">
-        <img class="in-hero__letters" src={img('cosmLetters')} alt="" width="1183" height="821" />
-        <img class="in-hero__woman" src={img('promoWoman')} alt="" width="700" height="700" fetchpriority="high" />
-      </div>
+      {p.photo ? (
+        <div class="in-hero__visual">
+          <img class="in-hero__arch in-hero__arch--rect" src={img(p.photo.key as Parameters<typeof img>[0])} alt={p.photo.alt} width="720" height="900" fetchpriority="high" />
+        </div>
+      ) : (
+        <div class="in-hero__visual" aria-hidden="true">
+          <img class="in-hero__letters" src={img('cosmLetters')} alt="" width="1183" height="821" />
+          <img class="in-hero__woman" src={img('promoWoman')} alt="" width="700" height="700" fetchpriority="high" />
+        </div>
+      )}
     </div>
 
     <div class="cs-benefits">

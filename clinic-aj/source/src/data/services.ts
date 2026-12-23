@@ -59,6 +59,7 @@ export const services: ServiceGroup[] = [
 <p>В категорию услуг входит:</p>
 <ul>
   <li><a href="/biorevitalization">Биоревитализация</a></li>
+  <li><a href="/belaya-koza">Протокол «Белая коза»</a></li>
   <li><a href="/mezoterapiya">Мезотерапия</a></li>
   <li><a href="/konturnaya-plastika">Контурная пластика лица</a></li>
   <li><a href="/plazma">Плазмолифтинг. PRP терапия</a></li>
@@ -205,6 +206,7 @@ That is why, for patients who want a systematic approach, we recommend a <u>base
 <p>This category includes (pages in Russian):</p>
 <ul>
   <li><a href="/biorevitalization" hreflang="ru">Biorevitalization</a></li>
+  <li><a href="/belaya-koza" hreflang="ru">“White Goat” biorevitalization protocol</a></li>
   <li><a href="/mezoterapiya" hreflang="ru">Mesotherapy</a></li>
   <li><a href="/konturnaya-plastika" hreflang="ru">Facial contouring</a></li>
   <li><a href="/plazma" hreflang="ru">Plasma lifting (PRP therapy)</a></li>
