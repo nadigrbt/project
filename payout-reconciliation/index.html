@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Сверка выплат провайдера</title>
+<meta name="claude:search" content="Демонстрация сверки выплат платёжного провайдера на вымышленных данных. Пользователь выбирает выплату, видит, из каких оплат, комиссий и возвратов она сложилась, находит расхождения и закрывает их с пояснением. Белый деловой интерфейс с красными отметками расхождений. Reconciliation tool, сверка эквайринга.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#eef3f5);--mut:light-dark(#54616a,#a3b3bc);--pan:light-dark(#e3ecf0,#1b2930);--line:light-dark(#c9d5db,#33454e);--red:light-dark(#c70d09,#ff7468);--slate:light-dark(#2e6f8e,#7fbcd8);--on:light-dark(#fff,#10191e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,Arial,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+.band{padding:24px max(4vw,16px)}.in{max-width:1240px;margin:auto}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.08;margin:0}h1{font-size:clamp(30px,4vw,42px)}h2{font-size:24px}
+p{margin:6px 0;max-width:70ch}.mut{color:var(--mut);font-size:14px}
+button,input,select{font:inherit;color:inherit;min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:4px;padding:8px 14px}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--slate);outline-offset:2px}.bad{color:var(--red);font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:640px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0!important;padding:3px 0;padding-inline-start:8.5em!important;text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;color:var(--mut)}}
+</style></head><body>
+<style>header .in{border-top:6px solid #e3120b;padding-top:14px}header{padding-bottom:10px!important;padding-top:0!important}</style>
+<header class="band"><div class="in"><h1>Сверка выплат провайдера</h1><p class="mut">Демо на вымышленных данных. Сопоставляются три источника: заказы, реестр провайдера и банковская выписка.</p></div></header>
+<style>main{display:grid;grid-template-columns:290px minmax(0,1fr);gap:28px}nav{display:grid;gap:8px;align-content:start}nav button{text-align:left;display:grid;gap:2px;padding:12px 14px}nav button[aria-pressed=true]{background:var(--pan);border-color:var(--slate);box-shadow:inset 0 0 0 1px var(--slate)}nav b{font-size:19px}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}nav{grid-template-columns:1fr 1fr}}
+.sum{background:var(--pan);padding:20px;margin:14px 0 26px}.row{display:grid;grid-template-columns:190px minmax(0,1fr) 150px;gap:12px;align-items:center;padding:7px 0}.row i{display:block;height:20px;background:var(--slate)}.row i.m{background:#e3120b}.row span:last-child{text-align:right;white-space:nowrap}.row.t{border-top:2px solid var(--ink);font-weight:700}
+@media(max-width:560px){.row{grid-template-columns:1fr auto}.row div{grid-row:2;grid-column:1/-1}.row div:empty{display:none}}</style>
+<div class="band"><main class="in"><nav id="nav" aria-label="Выплаты"></nav><section>
+<h2 id="ttl"></h2><p class="mut" id="sub"></p><div class="sum" id="sum"></div>
+<style>.iss{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px}.iss form{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}.iss select{flex:1 1 220px}.iss p{margin:2px 0}.iss button{border-color:var(--slate)}.done{opacity:.85}#iss{margin-bottom:28px}</style>
+<h2>Расхождения</h2><div id="iss" aria-live="polite"></div>
+<style>.tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.tools input{flex:1 1 200px}.tools button[aria-pressed=true]{background:var(--slate);color:var(--on)}table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:left;font-size:14px;color:var(--mut);font-weight:500}th,td{padding:9px 8px;border-bottom:1px solid var(--line)}.n{text-align:right;white-space:nowrap}#more{margin-top:14px}</style>
+<h2>Из чего сложилась выплата</h2><div class="tools"><input id="q" type="search" placeholder="Номер заказа или операции" aria-label="Поиск по операциям"><button id="only" aria-pressed="false">Только расхождения</button></div>
+<table class="stack"><thead><tr><th>Операция</th><th>Заказ</th><th>Направление</th><th class="n">Сумма, ₽</th><th class="n">Комиссия, ₽</th><th class="n">К выплате, ₽</th><th>Результат</th></tr></thead><tbody id="tb"></tbody></table><button id="more"></button>
+<style>#log{padding-left:20px;margin:10px 0}</style><h2 style="margin-top:32px">История решений</h2><ol id="log"></ol>
+</section></main></div>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])'))c.dataset.l=c.closest('table').rows[0].cells[c.cellIndex]?.textContent||''}).observe(document,{childList:true,subtree:true})</script>
+<script>{
+const $=i=>document.getElementById(i),f=k=>(k<0?'−':'')+(Math.abs(k)/100).toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2}),RATE=.028;
+// ---- вымышленные исходные данные, суммы в копейках
+let s=20270;const rnd=()=>(s=(s*16807)%2147483647)/2147483647,dirs=['Розница','Опт','Обучение','Сервис'];
+const orders=new Map(),reg=[],pays=[['В-2041','21.12.2026',26],['В-2042','22.12.2026',34],['В-2043','23.12.2026',29],['В-2044','24.12.2026',38]].map(([id,date,n])=>({id,date,n}));
+let no=5100,op=880100;
+pays.forEach((p,pi)=>{for(let i=0;i<p.n;i++){const o={id:'З-'+ ++no,sum:Math.round(900+rnd()*14000)*100,dir:dirs[Math.floor(rnd()*4)],pay:p.id,refund:0};orders.set(o.id,o);
+  if(pi==2&&i==11)continue;                                     // оплаты нет в реестре
+  const over=pi==1&&(i==7||i==21);
+  reg.push({op:'П-'+ ++op,pay:p.id,type:'pay',order:o.id,sum:o.sum,fee:Math.round(o.sum*(over?.035:RATE))});
+  if(i%13==5){if(!(pi==1&&i==18))o.refund=o.sum;reg.push({op:'В-'+ ++op,pay:p.id,type:'ref',order:o.id,sum:-o.sum,fee:0})}}
+  if(pi==2)reg.push({op:'П-'+ ++op,pay:p.id,type:'pay',order:'З-9917',sum:645000,fee:18060});
+});
+const net=p=>reg.filter(r=>r.pay==p.id).reduce((a,r)=>a+r.sum-r.fee,0);
+pays.forEach((p,i)=>p.bank=net(p)-(i==3?125000:0));
+// ---- сверка
+const issues=[];
+for(const r of reg){const o=orders.get(r.order);let t='',why='',d=0;
+  if(!o){t='Нет заказа';why=`Провайдер прислал оплату ${r.op}, но заказа ${r.order} в системе нет.`;d=r.sum-r.fee}
+  else if(r.type=='pay'&&r.sum!=o.sum){t='Сумма не совпала';why='Сумма оплаты отличается от заказа.';d=r.sum-o.sum}
+  else if(r.type=='pay'&&r.fee!=Math.round(r.sum*RATE)){const e=Math.round(r.sum*RATE);t='Комиссия выше тарифа';why=`Заказ ${r.order}: по тарифу 2,8% комиссия ${f(e)} ₽, удержано ${f(r.fee)} ₽.`;d=e-r.fee}
+  else if(r.type=='ref'&&o.refund!=-r.sum){t='Возврат без заявки';why=`По заказу ${r.order} провайдер удержал возврат, но заявки на возврат нет.`;d=r.sum}
+  if(t){r.iss=t;issues.push({k:r.op,pay:r.pay,t,why,d})}}
+for(const o of orders.values())if(!reg.some(r=>r.type=='pay'&&r.order==o.id))issues.push({k:o.id,pay:o.pay,t:'Оплата не попала в выплату',why:`Заказ ${o.id} отмечен оплаченным на ${f(o.sum)} ₽, но в реестре провайдера его нет.`,d:-(o.sum-Math.round(o.sum*RATE))});
+for(const p of pays){const d=p.bank-net(p);if(d)issues.push({k:'bank'+p.id,pay:p.id,t:'В банк пришла другая сумма',why:`По реестру должно прийти ${f(net(p))} ₽, по выписке пришло ${f(p.bank)} ₽.`,d})}
+// ---- экран
+let cur=pays[1],only=false,all=false;const log=[],open=p=>issues.filter(i=>i.pay==p.id&&!i.done).length;
+const pl=(n,a,b,c)=>n+' '+(n%10==1&&n%100!=11?a:n%10>1&&n%10<5&&(n%100<10||n%100>20)?b:c);
+function rows(){const q=$('q').value.trim().toLowerCase();let L=reg.filter(r=>r.pay==cur.id&&(!only||r.iss)&&(!q||(r.op+' '+r.order).toLowerCase().includes(q)));const n=L.length;if(!all)L=L.slice(0,12);
+  $('tb').innerHTML=L.map(r=>`<tr><td>${r.op}</td><td>${r.order}</td><td>${orders.get(r.order)?.dir||'не определено'}</td><td class=n>${f(r.sum)}</td><td class=n>${f(r.fee)}</td><td class=n>${f(r.sum-r.fee)}</td><td>${r.iss?`<span class=bad>${r.iss}</span>`:r.type=='ref'?'Возврат, сошлось':'Сошлось'}</td></tr>`).join('')||'<tr><td>Ничего не найдено</td></tr>';
+  $('more').hidden=n<=12;$('more').textContent=all?'Свернуть':`Показать все ${n}`}
+function draw(){
+  $('nav').innerHTML=pays.map((p,i)=>`<button data-i=${i} aria-pressed=${p==cur}><span>${p.id}, ${p.date}</span><b>${f(p.bank)} ₽</b><span class="${open(p)?'bad':'mut'}">${open(p)?pl(open(p),'расхождение','расхождения','расхождений'):'Всё сошлось'}</span></button>`).join('');
+  const R=reg.filter(r=>r.pay==cur.id),P=R.filter(r=>r.type=='pay'),V=R.filter(r=>r.type=='ref'),a=P.reduce((x,r)=>x+r.sum,0),c=P.reduce((x,r)=>x+r.fee,0),v=-V.reduce((x,r)=>x+r.sum,0),w=x=>Math.max(.6,x/a*100),b=cur.bank-net(cur);
+  $('ttl').textContent=`Выплата ${cur.id} на ${f(cur.bank)} ₽`;$('sub').textContent=`Поступила ${cur.date}. Внутри ${pl(P.length,'оплата','оплаты','оплат')} и ${pl(V.length,'возврат','возврата','возвратов')}.`;
+  const row=(n,x,m,o=0)=>`<div class=row><span>${n}</span><div><i class="${m?'m':''}" style="width:${w(Math.abs(x))}%;margin-left:${o}%"></i></div><span>${f(x)} ₽</span></div>`;
+  $('sum').innerHTML=row('Оплаты клиентов',a)+row('Комиссия провайдера',-c,1,(a-c)/a*100-.6)+row('Возвраты клиентам',-v,1,(a-c-v)/a*100)+row('Должно прийти',net(cur))+(b?row('Не хватает в банке',b,1,cur.bank/a*100):'')+`<div class="row t"><span>Пришло в банк</span><div></div><span>${f(cur.bank)} ₽</span></div>`;
+  const I=issues.filter(i=>i.pay==cur.id);
+  $('iss').innerHTML=I.map(i=>{const n=issues.indexOf(i);return `<div class="iss ${i.done?'done':''}"><div><b class="${i.done?'':'bad'}">${i.t}</b><p>${i.why}</p></div><b class=n>${f(i.d)} ₽</b>${i.done?`<p>Закрыто: ${i.done}</p><button data-undo=${n}>Вернуть</button>`:`<form data-n=${n}><select id="s${n}" aria-label="Решение"><option>Запрос отправлен провайдеру<option>Создана корректировка<option>Перенести на следующую выплату<option>Ошибка в нашем учёте, исправлено</select><button>Закрыть расхождение</button></form>`}</div>`}).join('')||'<p>Расхождений нет: заказы, реестр и выписка совпали.</p>';
+  $('log').innerHTML=log.map(x=>`<li>${x}</li>`).join('')||'<p class=mut>Закройте расхождение, и решение появится здесь со временем.</p>';rows()}
+const rec=t=>log.unshift(new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})+', финансист: '+t);
+$('nav').onclick=e=>{const b=e.target.closest('button');if(b){const i=b.dataset.i;cur=pays[i];all=false;$('q').value='';draw();$('nav').children[i].focus()}};
+$('iss').onsubmit=e=>{e.preventDefault();const i=issues[e.target.dataset.n];i.done=e.target.querySelector('select').value;rec(`${i.pay}, «${i.t}», ${f(i.d)} ₽. ${i.done}`);draw()};
+$('iss').onclick=e=>{const n=e.target.dataset.undo;if(n){const i=issues[n];i.done='';rec(`${i.pay}, «${i.t}» снова открыто`);draw()}};
+$('q').oninput=rows;$('only').onclick=()=>{only=!only;$('only').setAttribute('aria-pressed',only);rows()};$('more').onclick=()=>{all=!all;rows()};
+draw();
+}</script></body></html>
